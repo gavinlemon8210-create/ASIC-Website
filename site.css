@@ -583,3 +583,50 @@ html.ix .hero--film[data-fx="market"] .hero__media > img { scale: none; animatio
 }
 html.fx main > .hero--film[data-fx="market"] .hero__media > img { transform: none; }
 @media (min-width: 1280px) { .hero--film[data-fx="market"] .hero__media { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } }
+
+/* Contact hero: the meeting photograph had been a tight square cut of the classroom, in a tall frame and
+   zoomed besides, so only an arm of the seated students and an edge of Gavin showed. It is the whole
+   3:2 photograph now, held still, on seven columns beside the words */
+.hero--split[data-fx="volume"] .hero__media { height: auto; aspect-ratio: 3 / 2; align-self: center; }
+html.ix .hero--split[data-fx="volume"] .hero__media > img { scale: none; animation: none; translate: none; }
+html.fx main > .hero--split[data-fx="volume"] .hero__media > img { transform: none; }
+@media (min-width: 1024px) {
+  .hero--split[data-fx="volume"] .hero__grid { align-items: center; }
+  .hero--split[data-fx="volume"] .hero__text { grid-column: 1 / span 5; grid-row: 1; }
+  .hero--split[data-fx="volume"] .hero__media.span-6 { grid-column: 6 / span 7; grid-row: 1; }
+}
+@media (max-width: 1023px) {
+  .hero--split[data-fx="volume"] .hero__media { flex: none; min-height: 0; width: 100%; }
+  main > .hero--split[data-fx="volume"] { min-height: 0; height: auto; }
+}
+
+/* v34 spacing: on a laptop the advisor profiles, the MidFirst panel and the direct contacts sat at the top of
+   their screen with up to half of it empty underneath. Auto margins centre each block in its screen (and
+   fall back to the top, never clipping, when a short window makes the block taller than the screen) */
+@media (min-width: 1024px) {
+  main > section:is(#marty, #tyler, #andrew, #partner-firm, #message) > .wrap > .grid { flex: none; margin-block: auto; }
+  main > section#partner-firm > .wrap > .grid { align-items: center; }
+}
+/* v34 spacing: on a short laptop window (1211x674, 1366x768) the registration photo, which keeps at least
+   360px, ran 140px past the foot of its section into the next one. The two closing sections now grow with
+   what they hold and still fill at least one screen */
+@media (min-width: 1024px) {
+  main > section:is(#register, #st-contact) { display: flex; flex-direction: column; height: auto; min-height: 100vh; min-height: 100svh; }
+  main > section:is(#register, #st-contact) > .wrap { flex: 1 0 auto; height: auto; }
+  main > section:is(#register, #st-contact) > .wrap > .grid.fill { flex: 1 0 auto; }
+}
+/* v34 spacing: the Finals Round cards are the second half of "How teams are scored", so they follow the
+   qualifier cards straight on, on the same ground, instead of sitting at the top of an otherwise empty
+   screen; the four curveball questions sit in the middle of their screen rather than at its top */
+@media (min-width: 1024px) {
+  main > section#judging-finals { height: auto; min-height: 0; padding-top: 0; }
+  main > section#judging-finals > .wrap { height: auto; }
+  main > section#curveballs > .wrap > .group { margin-block: auto; }
+}
+/* v34 spacing: on a phone the kit's 96px over each section and 48px under it left about 144px of empty
+   ground between one section's last line and the next heading, more than a third of a phone's width */
+@media (max-width: 639px) { :root { --padt: 80px; } }
+@media (max-width: 639px) {
+  main > section#partner-firm { height: auto; min-height: 0; }
+  main > section#partner-firm .fill { flex: none; }
+}
