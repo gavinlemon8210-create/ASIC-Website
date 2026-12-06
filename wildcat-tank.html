@@ -1,461 +1,246 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wildcat Tank Competition | AZSIC</title>
-  <meta name="description" content="The Willow Canyon Wildcat Tank Competition, a high school pitch event where students present to real-world finance professionals and compete for the top spot." />
-  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32" />
-  <link rel="icon" href="assets/favicon-256.png" type="image/png" sizes="256x256" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="style.css?v=22" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wildcat Tank Competition | AZSIC</title>
+<meta name="description" content="The Willow Canyon Wildcat Tank Competition, a high school pitch event where students present to real-world finance professionals and compete for the top spot.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wildcat Tank Competition | AZSIC">
+<meta property="og:description" content="The Willow Canyon Wildcat Tank Competition, a high school pitch event where students present to real-world finance professionals and compete for the top spot.">
+<meta property="og:image" content="https://azsic.org/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/favicon-256.png" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://azsic.org/wildcat-tank">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css?v=27">
+<link rel="stylesheet" href="assets/motion/motion.css?v=27">
+<link rel="stylesheet" href="assets/layout/layout.css?v=27">
+<link rel="stylesheet" href="site.css?v=27">
+<link rel="stylesheet" href="assets/interact.css?v=28">
+<link rel="stylesheet" href="assets/flair.css?v=28">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<link rel="preload" as="image" href="assets/shark3.jpg">
 </head>
-<body>
+<body data-page="wildcat-tank">
+<!-- type: service (a student investment council at a high school)
+     deal: hero photo (dealt), moments: picture-develops on the #overview photograph
+     palette: AZSIC's own navy #0C1A34 and gold (start.mjs brand), type red-hat, buttons tonal, nav-mega (plain words), footer-dark
+     copy: every word is the site's own, verbatim from the previous pages -->
 
-  <!-- ============================================================
-       NAV
-       ============================================================ -->
-  <header class="nav" id="site-nav">
-    <div class="nav-inner">
-      <a href="index.html" class="logo" aria-label="AZSIC, Arizona Student Investment Council">
-        <span class="logo-mark">AZSIC</span>
-        <span class="logo-rule" aria-hidden="true"></span>
-        <span class="logo-sub">
-          <span>Arizona Student</span>
-          <span>Investment Council</span>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="about.html"         class="nav-link">About</a>
-        <a href="team.html"          class="nav-link">Team</a>
-        <a href="contributors.html"  class="nav-link">Contributors</a>
-        <a href="wildcat-tank.html"  class="nav-link">Wildcat Tank</a>
-        <a href="contact.html"       class="nav-link">Contact</a>
-      </nav>
-      <button class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo logo" href="index.html" aria-label="AZSIC, Arizona Student Investment Council"><span class="logo-mark">AZSIC</span><span class="logo-rule" aria-hidden="true"></span><span class="logo-sub"><span>Arizona Student</span><span>Investment Council</span></span></a>
+    <nav class="nav__links" aria-label="Main navigation">
+      <div class="nav__item"><a class="nav__link" href="about.html">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="team.html">Team</a></div>
+      <div class="nav__item"><a class="nav__link" href="contributors.html">Contributors</a></div>
+      <div class="nav__item"><a class="nav__link" href="wildcat-tank.html" aria-current="page">Wildcat Tank</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="contact.html">Contact</a>
     </div>
-  </header>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Toggle navigation">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
+<main id="top">
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <img class="hero__bg" src="assets/shark3.jpg" alt="Teams preparing their pitches at the Wildcat Tank Competition" style="--ly-pos: 50% 50%" fetchpriority="high" data-source="client" data-subject="the Wildcat Tank">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <p class="eyebrow hero__kicker">Annual Event · AZSIC</p>
+        <h1 id="hero-h">The Wildcat Tank Competition.</h1>
+        <p class="hero__lead">A high school business pitch competition where students present original product ideas to real-world finance professionals and compete for the top spot.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#register">Register Now<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+        <p class="hero-notice"><b>2nd Annual Competition</b> Date, time and location details will be announced soon.</p>
+      </div>
+    </div></div>
+  </section>
 
-  <!-- ============================================================
-       HERO
-       ============================================================ -->
-  <section class="shark-hero">
-    <div class="shark-bg-slider">
-      <div class="shark-bg-slide active" style="background-image: url('assets/shark1.jpg')"></div>
-      <div class="shark-bg-slide" style="background-image: url('assets/shark2.jpg')"></div>
-      <div class="shark-bg-slide" style="background-image: url('assets/shark3.jpg')"></div>
-    </div>
-    <div class="shark-overlay"></div>
-    <div class="container" style="position:relative; z-index:2;">
-      <div class="shark-hero-inner">
-        <div class="eyebrow reversed" data-reveal><span class="tick"></span>Annual Event · AZSIC</div>
-        <h1 class="display" data-reveal style="color:#fff; font-size: clamp(44px, 6vw, 84px); margin: 16px 0 24px; transition-delay: 0.08s;">
-          The Wildcat Tank Competition.
-        </h1>
-        <p data-reveal style="font-size: clamp(17px, 1.8vw, 22px); color: rgba(255,255,255,0.82); max-width: 58ch; line-height: 1.6; margin: 0 0 32px; transition-delay: 0.18s;">
-          A high school business pitch competition where students present original
-          product ideas to real-world finance professionals and compete for the top spot.
-        </p>
-        <div data-reveal style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom: 40px; transition-delay: 0.28s;">
-          <a href="#register" class="btn" style="display:inline-flex; background:var(--asic-gold); color:var(--asic-navy); border-color:var(--asic-gold); font-weight:700;">
-            Register Now <span class="arr">→</span>
-          </a>
-          <div class="st-pill" style="background:var(--asic-gold); border-color:var(--asic-gold);">
-            <span class="st-pill-label" style="color:rgba(12,26,52,0.6);">2nd Annual Competition</span>
-            <span class="st-pill-val" style="color:var(--asic-navy); font-weight:600;">Date, time and location details will be announced soon.</span>
+  <section class="section" id="overview" aria-labelledby="overview-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-6">
+          <div class="section-head">
+            <h2 id="overview-h">About the Competition.</h2>
+            <p class="eyebrow">Overview</p>
+            <p>Founded and hosted by AZSIC, the Willow Canyon Wildcat Tank Competition challenges competitors of all levels to think and pitch like startup founders.</p>
           </div>
+          <ul class="rows peek-rows">
+            <li><span class="rows__name">Qualifier Round</span><span class="rows__value">01</span><p>Teams pitch to a panel of judges. Top team from each of 4 panels advances to finals.</p></li>
+            <li><span class="rows__name">Finals Round</span><span class="rows__value">02</span><p>Finalists re-pitch and face curveball questions designed to test strategic thinking.</p></li>
+            <li><span class="rows__name">Winners</span><span class="rows__value">03</span><p>Winners are announced and choose from a prize pool of gift cards and other prizes from local businesses.</p></li>
+          </ul>
+        </div>
+        <div class="span-6 start-7 split-photo" data-moment="picture-develops" style="--pos: 50% 50%">
+          <img src="assets/shark1.jpg" alt="A student pitching at the Wildcat Tank Competition" loading="lazy" data-source="client" data-subject="the Wildcat Tank">
         </div>
       </div>
     </div>
   </section>
 
+  <section class="section ground-surface" id="qualifier" aria-labelledby="qualifier-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="qualifier-h">The Qualifier Round.</h2>
+        <p class="eyebrow">Round One</p>
+        <p>Your presentation will be given live. Do not send a video presentation. Additionally, your presentation should be under 6 minutes total. Upon entry, participants will be assigned to 1 of the 4 judging panels, and must find their way to the queue and wait to present.</p>
+      </div>
+      <div class="steps fill">
+        <div class="step"><span class="step__n">01</span><h3>Assemble Your Team</h3><p>Assemble a team consisting of 1–3 students and create a team name. Ensure that your team name is recorded in the registration form.</p></div>
+        <div class="step"><span class="step__n">02</span><h3>Create Your Product</h3><p>Students create an original product concept (this is just a concept, not a real product you have to launch) and build a slideshow presentation (4–6 slides) before the competition date.</p></div>
+        <div class="step"><span class="step__n">03</span><h3>Present to the Sharks</h3><p>Teams present their slideshow to a panel of real-world finance professionals. 5 minutes for your presentation, 1 minute for Judge Q&amp;A (6 minutes total per team).</p></div>
+        <div class="step step--bonus"><span class="step__n">+10</span><h3>Visual Model Bonus</h3><p>A drawing, diagram, 3D model, or physical model worth 10 automatic rubric points if included, so don't skip this.</p></div>
+      </div>
+    </div>
+  </section>
 
-  <!-- ============================================================
-       ABOUT THE COMPETITION
-       ============================================================ -->
-  <section class="section" id="overview">
-    <div class="container">
-      <div class="split-grid" style="align-items:start;">
-        <div class="split-text">
-          <div class="eyebrow" data-reveal><span class="tick"></span>Overview</div>
-          <h2 class="section-title" data-reveal style="transition-delay:0.07s">About the Competition.</h2>
-          <p class="body-copy" data-reveal style="transition-delay:0.14s">
-            Founded and hosted by AZSIC, the Willow Canyon Wildcat Tank Competition
-            challenges competitors of all levels to think and pitch like startup founders.
-          </p>
-        </div>
-        <div class="split-media" data-reveal style="transition-delay:0.1s;">
-          <div class="st-format-grid">
-            <div class="st-format-card">
-              <div class="st-format-n">01</div>
-              <div class="st-format-label">Qualifier Round</div>
-              <p class="st-format-copy">Teams pitch to a panel of judges. Top team from each of 4 panels advances to finals.</p>
-            </div>
-            <div class="st-format-card">
-              <div class="st-format-n">02</div>
-              <div class="st-format-label">Finals Round</div>
-              <p class="st-format-copy">Finalists re-pitch and face curveball questions designed to test strategic thinking.</p>
-            </div>
-            <div class="st-format-card">
-              <div class="st-format-n">03</div>
-              <div class="st-format-label">Winners</div>
-              <p class="st-format-copy">Winners are announced and choose from a prize pool of gift cards and other prizes from local businesses.</p>
-            </div>
+  <section class="section" id="finals" aria-labelledby="finals-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="grid grid--top fill">
+          <div class="span-7">
+            <div class="section-head"><h2 id="finals-h">The Finals.</h2><p class="eyebrow">Round Two</p></div>
+            <ul class="rows peek-rows rows--tight">
+              <li><span class="rows__name">How You Get There</span><span class="rows__value">01</span><p>The top team from each panel advances to finals. Only one team per panel moves on, so make your panel presentation count.</p></li>
+              <li><span class="rows__name">Re-pitch Your Product</span><span class="rows__value">02</span><p>Pitch your product to the panel of judges with your slideshow once more. This presentation is brief and capped at 5 minutes. It is designed to familiarize judges who did not score you in qualifiers with your product, and does not affect your qualifier score.</p></li>
+              <li><span class="rows__name">Curveball Questions</span><span class="rows__value">03</span><p><strong>Finals consist of answering 2 curveball questions.</strong> Each curveball question poses a real-world business scenario, such as a competitor's move, a product failure, or a market shift, and asks for your team's response. Make sure you are prepared to answer all curveball questions before the competition.</p></li>
+              <li><span class="rows__name">3 Minutes Per Question</span><span class="rows__value">04</span><p>Each team gets approximately 3 minutes total to prep and answer each question. Judges expect detailed, well-reasoned responses, so think fast and speak clearly.</p></li>
+              <li><span class="rows__name">Know the Pool</span><span class="rows__value">05</span><p>You won't know which two questions you'll face until the day of finals. All four possible questions are listed below, so prepare answers for all of them.</p></li>
+            </ul>
           </div>
+          <div class="span-4 start-9 split-photo" style="--pos: 35% 50%"><img src="assets/shark2.jpg" alt="A finalist presenting at the Wildcat Tank Competition" loading="lazy" data-source="client" data-subject="the finals"></div>
         </div>
       </div>
     </div>
   </section>
 
-
-  <!-- ============================================================
-       QUALIFIER ROUND — gray
-       ============================================================ -->
-  <section class="section section--gray" id="qualifier">
-    <div class="container">
-      <div style="max-width: 800px; margin: 0 auto;">
-        <div class="eyebrow" data-reveal><span class="tick"></span>Round One</div>
-        <h2 class="section-title" data-reveal style="transition-delay:0.07s">The Qualifier Round.</h2>
-        <p class="body-copy" data-reveal style="transition-delay:0.14s">
-          Your presentation will be given live. Do not send a video presentation.
-          Additionally, your presentation should be under 6 minutes total. Upon entry,
-          participants will be assigned to 1 of the 4 judging panels, and must find
-          their way to the queue and wait to present.
-        </p>
-      </div>
-
-      <div class="st-req-grid" data-reveal style="transition-delay:0.2s">
-
-        <div class="st-req-card">
-          <div class="st-req-n">01</div>
-          <h3 class="st-req-title">Assemble Your Team</h3>
-          <p class="st-req-copy">Assemble a team consisting of 1–3 students and create a team name. Ensure that your team name is recorded in the registration form.</p>
+  <section class="section" id="curveballs" aria-labelledby="curveballs-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="curveballs-h">Curveball Questions</h2>
+          <p>Teams that advance to finals will face two of these four questions. You won't know which two until the day of, so prepare answers for all of them.</p>
         </div>
-
-        <div class="st-req-card">
-          <div class="st-req-n">02</div>
-          <h3 class="st-req-title">Create Your Product</h3>
-          <p class="st-req-copy">Students create an original product concept (this is just a concept, not a real product you have to launch) and build a slideshow presentation (4–6 slides) before the competition date.</p>
-        </div>
-
-        <div class="st-req-card">
-          <div class="st-req-n">03</div>
-          <h3 class="st-req-title">Present to the Sharks</h3>
-          <p class="st-req-copy">Teams present their slideshow to a panel of real-world finance professionals. 5 minutes for your presentation, 1 minute for Judge Q&A (6 minutes total per team).</p>
-        </div>
-
-        <div class="st-req-card st-req-card--gold">
-          <div class="st-req-n">+10</div>
-          <h3 class="st-req-title">Visual Model Bonus</h3>
-          <p class="st-req-copy">A drawing, diagram, 3D model, or physical model worth 10 automatic rubric points if included, so don't skip this.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       FINALS ROUND
-       ============================================================ -->
-  <section class="section" id="finals">
-    <div class="container">
-      <div class="eyebrow" data-reveal><span class="tick"></span>Round Two</div>
-      <h2 class="section-title" data-reveal style="transition-delay:0.07s">The Finals.</h2>
-
-      <div class="st-format-grid" data-reveal style="margin-top: 48px; transition-delay:0.14s;">
-        <div class="st-format-card">
-          <div class="st-format-n">01</div>
-          <div>
-            <div class="st-format-label">How You Get There</div>
-            <p class="st-format-copy">The top team from each panel advances to finals. Only one team per panel moves on, so make your panel presentation count.</p>
-          </div>
-        </div>
-        <div class="st-format-card">
-          <div class="st-format-n">02</div>
-          <div>
-            <div class="st-format-label">Re-pitch Your Product</div>
-            <p class="st-format-copy">Pitch your product to the panel of judges with your slideshow once more. This presentation is brief and capped at 5 minutes. It is designed to familiarize judges who did not score you in qualifiers with your product, and does not affect your qualifier score.</p>
-          </div>
-        </div>
-        <div class="st-format-card">
-          <div class="st-format-n">03</div>
-          <div>
-            <div class="st-format-label">Curveball Questions</div>
-            <p class="st-format-copy"><strong>Finals consist of answering 2 curveball questions.</strong> Each curveball question poses a real-world business scenario, such as a competitor's move, a product failure, or a market shift, and asks for your team's response. Make sure you are prepared to answer all curveball questions before the competition.</p>
-          </div>
-        </div>
-        <div class="st-format-card">
-          <div class="st-format-n">04</div>
-          <div>
-            <div class="st-format-label">3 Minutes Per Question</div>
-            <p class="st-format-copy">Each team gets approximately 3 minutes total to prep and answer each question. Judges expect detailed, well-reasoned responses, so think fast and speak clearly.</p>
-          </div>
-        </div>
-        <div class="st-format-card">
-          <div class="st-format-n">05</div>
-          <div>
-            <div class="st-format-label">Know the Pool</div>
-            <p class="st-format-copy">You won't know which two questions you'll face until the day of finals. All four possible questions are listed below, so prepare answers for all of them.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="st-curveball-intro" data-reveal style="transition-delay:0.15s; margin-top: 72px;">
-        <div class="eyebrow"><span class="tick"></span>Curveball Questions</div>
-        <p class="body-copy" style="margin-top:12px; margin-bottom:0;">
-          Teams that advance to finals will face two of these four questions. You won't
-          know which two until the day of, so prepare answers for all of them.
-        </p>
-      </div>
-
-      <div class="st-curveball-grid" data-reveal style="transition-delay:0.25s">
-        <div class="st-curveball-card">
-          <div class="st-curveball-n">01</div>
-          <p class="st-curveball-q">A <strong>major competitor</strong> launches a copycat product that has the same function as yours. What do you change in your product to defend value?</p>
-        </div>
-
-        <div class="st-curveball-card">
-          <div class="st-curveball-n">02</div>
-          <p class="st-curveball-q">Let's say <strong>AI can provide the same service</strong> as your company for nearly free. What are the incentives for using your product over the AI solution?</p>
-        </div>
-
-        <div class="st-curveball-card">
-          <div class="st-curveball-n">03</div>
-          <p class="st-curveball-q">Investors say that <strong>integrating AI</strong> into your product is necessary to keep up with the industry. How would you integrate AI technology into your product's function?</p>
-        </div>
-
-        <div class="st-curveball-card">
-          <div class="st-curveball-n">04</div>
-          <p class="st-curveball-q">You must <strong>remove one key feature</strong> of your product to curb production costs. Which one would you remove, and why?</p>
+        <div class="questions fill">
+          <div class="question"><span>01</span><p>A <strong>major competitor</strong> launches a copycat product that has the same function as yours. What do you change in your product to defend value?</p></div>
+          <div class="question"><span>02</span><p>Let's say <strong>AI can provide the same service</strong> as your company for nearly free. What are the incentives for using your product over the AI solution?</p></div>
+          <div class="question"><span>03</span><p>Investors say that <strong>integrating AI</strong> into your product is necessary to keep up with the industry. How would you integrate AI technology into your product's function?</p></div>
+          <div class="question"><span>04</span><p>You must <strong>remove one key feature</strong> of your product to curb production costs. Which one would you remove, and why?</p></div>
         </div>
       </div>
     </div>
   </section>
 
-
-  <!-- ============================================================
-       JUDGING CRITERIA — navy
-       ============================================================ -->
-  <section class="section section--gray" id="judging">
-    <div class="container">
-      <div class="eyebrow" data-reveal><span class="tick"></span>Judging</div>
-      <h2 class="section-title" data-reveal style="transition-delay:0.07s;">
-        How teams are scored.
-      </h2>
-      <p class="body-copy" data-reveal style="transition-delay:0.14s; max-width:56ch;">
-        Scoring spans two rounds for a total of 100 points. The qualifier is worth
-        62 points across three categories. Finalists earn up to 38 additional points
-        on their curveball responses.
-      </p>
-
-      <!-- Qualifier scoring -->
-      <div class="st-judging-round-label" data-reveal style="transition-delay:0.18s">
-        <span>Qualifier Round</span><span class="st-judging-round-pts">62 pts</span>
-      </div>
-      <div class="st-judging-grid" data-reveal style="transition-delay:0.22s">
-
-        <div class="st-judging-card">
-          <div class="st-judging-pts">25 <span>pts</span></div>
-          <h3 class="st-judging-title">Creativity</h3>
-          <p class="st-judging-copy">
-            Your product must be original and should be accompanied by a visually
-            appealing, eloquent, and clear presentation. A product that already exists
-            won't impress judges, and even a great idea can fail with a poorly-organized
-            slideshow. A great presentation is the perfect complement to a creative product.
-          </p>
+  <section class="section ground-surface" id="judging" aria-labelledby="judging-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="judging-h">How teams are scored.</h2>
+          <p class="eyebrow">Judging</p>
+          <p>Scoring spans two rounds for a total of 100 points. The qualifier is worth 62 points across three categories. Finalists earn up to 38 additional points on their curveball responses.</p>
         </div>
-
-        <div class="st-judging-card">
-          <div class="st-judging-pts">25 <span>pts</span></div>
-          <h3 class="st-judging-title">Problem-Solving</h3>
-          <p class="st-judging-copy">
-            Your product should effectively solve a real-world problem that is meaningful
-            and practical. For example, a self-stirring coffee mug or an umbrella with a
-            built-in fan aren't solving problems people actually struggle with. Judges want
-            to see that your product has a genuine purpose and that real people would
-            actually benefit from it. Make sure to clearly state your product's function
-            and how it solves the targeted problem.
-          </p>
+        <div class="score-head"><h3>Qualifier Round</h3><span>62 pts</span></div>
+        <div class="judge-row fill">
+          <article class="judge panel"><p class="judge__pts">25 <span>pts</span></p><h4>Creativity</h4><p>Your product must be original and should be accompanied by a visually appealing, eloquent, and clear presentation. A product that already exists won't impress judges, and even a great idea can fail with a poorly-organized slideshow. A great presentation is the perfect complement to a creative product.</p></article>
+          <article class="judge panel"><p class="judge__pts">25 <span>pts</span></p><h4>Problem-Solving</h4><p>Your product should effectively solve a real-world problem that is meaningful and practical. For example, a self-stirring coffee mug or an umbrella with a built-in fan aren't solving problems people actually struggle with. Judges want to see that your product has a genuine purpose and that real people would actually benefit from it. Make sure to clearly state your product's function and how it solves the targeted problem.</p></article>
+          <article class="judge panel"><p class="judge__pts">12 <span>pts</span></p><h4>Target Market</h4><p>Know your customer and your competition. Judges want to see that you've clearly defined who your customers are and that your team is aware of competitors in the space. Think about who specifically would buy your product and why they would choose it over what already exists.</p></article>
         </div>
-
-        <div class="st-judging-card">
-          <div class="st-judging-pts">12 <span>pts</span></div>
-          <h3 class="st-judging-title">Target Market</h3>
-          <p class="st-judging-copy">
-            Know your customer and your competition. Judges want to see that you've clearly
-            defined who your customers are and that your team is aware of competitors in the
-            space. Think about who specifically would buy your product and why they would
-            choose it over what already exists.
-          </p>
-        </div>
-
-      </div>
-
-      <!-- Finals scoring -->
-      <div class="st-judging-round-label" data-reveal style="margin-top: 48px;">
-        <span>Finals Round</span><span class="st-judging-round-pts">38 pts</span>
-      </div>
-      <div class="st-judging-grid" data-reveal>
-
-        <div class="st-judging-card">
-          <div class="st-judging-pts">12 <span>pts</span></div>
-          <h3 class="st-judging-title">Solution Quality &amp; Realism</h3>
-          <p class="st-judging-copy">
-            Judges evaluate how realistic and effective your proposed solution is.
-            A poor or unrealistic solution scores low; a realistic and optimally efficient
-            response earns full marks.
-          </p>
-        </div>
-
-        <div class="st-judging-card">
-          <div class="st-judging-pts">12 <span>pts</span></div>
-          <h3 class="st-judging-title">Depth &amp; Defense of Reasoning</h3>
-          <p class="st-judging-copy">
-            Judges assess how well you defend your reasoning under follow-up questions.
-            Shallow or vague responses score low; an optimal, well-defended response
-            earns full marks.
-          </p>
-        </div>
-
-        <div class="st-judging-card">
-          <div class="st-judging-pts">14 <span>pts</span></div>
-          <h3 class="st-judging-title">Clarity &amp; Presentation</h3>
-          <p class="st-judging-copy">
-            Judges score how clearly and eloquently you communicate your solution.
-            A poorly presented or unclear response scores low; a clear, concise,
-            and eloquent answer earns full marks.
-          </p>
-        </div>
-
       </div>
     </div>
   </section>
 
-
-  <!-- ============================================================
-       REGISTRATION FORM
-       ============================================================ -->
-  <section class="section" id="register" style="padding: 80px 0;">
-    <div class="container">
-      <div class="st-contact-grid" style="align-items: start; gap: 100px;">
-        <div>
-          <div class="eyebrow" data-reveal><span class="tick"></span>Sign Up</div>
-          <h2 class="section-title" data-reveal style="transition-delay:0.07s">Register for the Competition.</h2>
-          <p class="body-copy" data-reveal style="transition-delay:0.14s; margin-bottom: 0;">
-            Fill out the form to secure your spot.
-          </p>
+  <section class="section ground-surface" id="judging-finals" aria-labelledby="judging-finals-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="score-head"><h2 id="judging-finals-h">Finals Round</h2><span>38 pts</span></div>
+        <div class="judge-row fill">
+          <article class="judge panel"><p class="judge__pts">12 <span>pts</span></p><h4>Solution Quality &amp; Realism</h4><p>Judges evaluate how realistic and effective your proposed solution is. A poor or unrealistic solution scores low; a realistic and optimally efficient response earns full marks.</p></article>
+          <article class="judge panel"><p class="judge__pts">12 <span>pts</span></p><h4>Depth &amp; Defense of Reasoning</h4><p>Judges assess how well you defend your reasoning under follow-up questions. Shallow or vague responses score low; an optimal, well-defended response earns full marks.</p></article>
+          <article class="judge panel"><p class="judge__pts">14 <span>pts</span></p><h4>Clarity &amp; Presentation</h4><p>Judges score how clearly and eloquently you communicate your solution. A poorly presented or unclear response scores low; a clear, concise, and eloquent answer earns full marks.</p></article>
         </div>
-        <div data-reveal style="transition-delay:0.1s">
-          <form id="register-form" class="form-grid" style="gap: 24px;" novalidate>
-            <div class="field">
-              <label for="reg-first">First Name</label>
-              <input type="text" id="reg-first" name="first_name" placeholder="First" required />
-            </div>
-            <div class="field">
-              <label for="reg-last">Last Name</label>
-              <input type="text" id="reg-last" name="last_name" placeholder="Last" required />
-            </div>
-            <div class="field">
-              <label for="reg-email">Email Address</label>
-              <input type="email" id="reg-email" name="email" placeholder="you@school.edu" required />
-            </div>
-            <div class="field">
-              <label for="reg-grade">Grade</label>
-              <select id="reg-grade" name="grade" required>
-                <option value="" disabled selected>Select your grade</option>
-                <option value="9">9th Grade (Freshman)</option>
-                <option value="10">10th Grade (Sophomore)</option>
-                <option value="11">11th Grade (Junior)</option>
-                <option value="12">12th Grade (Senior)</option>
-              </select>
-            </div>
-            <div class="field field--full">
-              <label for="reg-team">Team Name</label>
-              <input type="text" id="reg-team" name="team_name" placeholder="Create a name for your team" required />
-            </div>
-            <div class="form-actions field--full">
-              <button type="submit" class="btn btn-primary" disabled style="opacity:0.45; cursor:not-allowed;">Registration Opens Soon</button>
-            </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="register" aria-labelledby="register-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 col-fill">
+          <div class="section-head">
+            <h2 id="register-h">Register for the Competition.</h2>
+            <p class="eyebrow">Sign Up</p>
+            <p>Fill out the form to secure your spot.</p>
+          </div>
+          <div class="split-photo" style="--pos: 40% 50%"><img src="assets/session.jpg" alt="AZSIC coaching session" loading="lazy" data-source="client" data-subject="pitch prep"></div>
+        </div>
+        <div class="span-6 start-7 form-panel">
+          <form class="form" id="register-form" action="mailto:gavin.lemon@azsic.org" method="post" enctype="text/plain" data-sent="You're registered. Thanks for signing up! You'll receive a confirmation email shortly.">
+            <div class="field"><label for="reg-first">First Name</label><input type="text" id="reg-first" name="first_name" placeholder="First" autocomplete="given-name" required></div>
+            <div class="field"><label for="reg-last">Last Name</label><input type="text" id="reg-last" name="last_name" placeholder="Last" autocomplete="family-name" required></div>
+            <div class="field"><label for="reg-email">Email Address</label><input type="email" id="reg-email" name="email" placeholder="you@school.edu" autocomplete="email" required></div>
+            <div class="field"><label for="reg-grade">Grade</label>
+              <select id="reg-grade" name="grade" required><option value="" disabled selected>Select your grade</option><option value="9">9th Grade (Freshman)</option><option value="10">10th Grade (Sophomore)</option><option value="11">11th Grade (Junior)</option><option value="12">12th Grade (Senior)</option></select></div>
+            <div class="field field--full"><label for="reg-team">Team Name</label><input type="text" id="reg-team" name="team_name" placeholder="Create a name for your team" required></div>
+            <div class="btn-row"><button class="btn btn--secondary" type="submit" disabled>Registration Opens Soon</button></div>
+            <p class="form__status" role="status" data-form-status></p>
           </form>
-          <div id="register-sent" class="form-sent" style="display:none;">
-            <p class="form-sent-title">You're registered.</p>
-            <p class="body-copy" style="margin:0;">Thanks for signing up! You'll receive a confirmation email shortly.</p>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
-
-  <!-- ============================================================
-       CONTACT / CTA — navy
-       ============================================================ -->
-  <section class="section section--navy" id="st-contact">
-    <div class="container">
-      <div class="st-contact-grid">
-        <div>
-          <div class="eyebrow reversed" data-reveal><span class="tick"></span>Get Involved</div>
-          <h2 class="section-title" data-reveal style="color:#fff; transition-delay:0.07s;">
-            Questions? Reach out.
-          </h2>
-          <p class="body-copy" data-reveal style="transition-delay:0.14s;">
-            For competition inquiries, contact the organizers below.
-          </p>
-        </div>
-        <div class="st-contact-cards" data-reveal style="transition-delay:0.1s">
-          <div class="st-contact-card">
-            <div class="st-contact-role">Club Lead</div>
-            <div class="st-contact-name">Gavin Lemon</div>
-            <a href="mailto:gavin.lemon@azsic.org" class="st-contact-email">gavin.lemon@azsic.org</a>
+  <section class="section ground-surface" id="st-contact" aria-labelledby="st-contact-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="st-contact-h">Questions? Reach out.</h2>
+            <p class="eyebrow">Get Involved</p>
+            <p>For competition inquiries, contact the organizers below.</p>
           </div>
-          <div class="st-contact-card">
-            <div class="st-contact-role">Club Sponsor</div>
-            <div class="st-contact-name">Stacy Green</div>
-            <a href="mailto:stacy.green@dysart.org" class="st-contact-email">stacy.green@dysart.org</a>
+          <div class="contacts">
+            <div><span>Club Lead</span><b>Gavin Lemon</b><a class="link" href="mailto:gavin.lemon@azsic.org">gavin.lemon@azsic.org</a></div>
+            <div><span>Club Sponsor</span><b>Stacy Green</b><a class="link" href="mailto:stacy.green@dysart.org">stacy.green@dysart.org</a></div>
           </div>
         </div>
+        <div class="span-6 start-7 split-photo" style="--pos: 50% 55%"><img src="assets/shark3.jpg" alt="Teams preparing their pitches at the Wildcat Tank Competition" loading="lazy" data-source="client" data-subject="the Wildcat Tank"></div>
       </div>
     </div>
   </section>
+</main>
 
-
-  <!-- ============================================================
-       FOOTER
-       ============================================================ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-bar">
-        <a href="index.html" class="logo logo--reversed" aria-label="AZSIC home">
-          <span class="logo-mark">AZSIC</span>
-          <span class="logo-rule" aria-hidden="true"></span>
-          <span class="logo-sub">
-            <span>Arizona Student</span>
-            <span>Investment Council</span>
-          </span>
-        </a>
-        <div class="footer-center">
-          Est. 2024 &nbsp;·&nbsp; Willow Canyon High School &nbsp;·&nbsp; Surprise, AZ
-        </div>
-        <div class="footer-right">
-          &copy; 2026 AZSIC
-        </div>
-      </div>
-      <p class="footer-legal">
-        Arizona Student Investment Council is a student finance-education program.
-        All views are personal and educational, not investment advice.
-      </p>
+<footer class="footer footer--dark ground-inverse site-foot">
+  <div class="wrap">
+    <div class="grid site-foot__top">
+      <div class="span-6"><a class="logo logo--reversed" href="index.html" aria-label="AZSIC home"><span class="logo-mark">AZSIC</span><span class="logo-rule" aria-hidden="true"></span><span class="logo-sub"><span>Arizona Student</span><span>Investment Council</span></span></a></div>
+      <p class="span-6 start-7 site-foot__line">Est. 2024 &nbsp;·&nbsp; Willow Canyon High School &nbsp;·&nbsp; Surprise, AZ</p>
     </div>
-  </footer>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="about.html">About</a><a href="team.html">Team</a><a href="contributors.html">Contributors</a><a href="wildcat-tank.html">Wildcat Tank</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="footer__legal">
+      <span>&copy; 2026 AZSIC</span>
+      <span class="footer__note">Arizona Student Investment Council is a student finance-education program. All views are personal and educational, not investment advice.</span>
+    </div>
+  </div>
+</footer>
 
-
-  <script src="site.js"></script>
+<script type="module" src="assets/system.js?v=27"></script>
+<script type="module" src="assets/motion/motion.js?v=27"></script>
+<script type="module" src="assets/interact.js?v=28"></script>
+<script type="module" src="assets/flair.js?v=28"></script>
 </body>
 </html>

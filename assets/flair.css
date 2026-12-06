@@ -1,0 +1,140 @@
+/* =============================================================
+   AZSIC — flair.css: the finance-themed motion layer (assets/flair.js). Loads after interact.css.
+   Every moving or hidden state sits under html.fx, which flair.js sets only when motion is allowed.
+   Motion uses transform / opacity / clip-path; hover effects only on a mouse.
+   ============================================================= */
+
+:root {
+  --fx-gold: 195 154 41;
+  --fx-navy: 12 26 52;
+  --fx-out: cubic-bezier(.19, 1, .22, 1);        /* ease-out-expo: things arriving */
+  --fx-io: cubic-bezier(.77, 0, .175, 1);        /* ease-in-out-quart: things moving on screen */
+}
+
+/* ---------------------------------------------------------------- page to page: the next page rises like a curtain */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: fx-vt-out .55s var(--fx-io) both; }
+  ::view-transition-new(root) { animation: fx-vt-in .75s var(--fx-io) both; }
+}
+@keyframes fx-vt-out { to { opacity: .35; scale: .965; } }
+@keyframes fx-vt-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ---------------------------------------------------------------- the market line across the hero */
+.fx-market { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; z-index: 1; pointer-events: none; }
+.hero--film .fx-market { height: 64%; }
+.hero--split .fx-market { height: 52%; }
+.fx-market-host > .wrap { position: relative; z-index: 2; }
+/* a phone: the film hero's box runs across the frame's foot, so the line rides the photograph above it */
+@media (max-width: 639px) {
+  .hero--film .fx-market { top: 30%; bottom: auto; height: 22%; }
+}
+.fx-market__plot { position: absolute; inset: 0; }
+.fx-market__plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.fx-market__line { fill: none; stroke: rgb(var(--fx-gold)); stroke-width: 2.5px; stroke-linejoin: round; stroke-linecap: round; }
+.fx-market__shadow { fill: none; stroke: rgb(var(--fx-navy) / .55); stroke-width: 6px; stroke-linejoin: round; }
+.fx-market__area { opacity: 0; transition: opacity 1.2s ease; }
+.fx-market.is-drawing .fx-market__area, .fx-market.is-drawn .fx-market__area { opacity: 1; }
+
+.fx-market__dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  background: rgb(var(--fx-gold)); box-shadow: 0 0 0 3px rgb(var(--fx-navy) / .55), 0 0 18px 4px rgb(var(--fx-gold) / .65); }
+.fx-market__dot::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid rgb(var(--fx-gold)); opacity: 0; }
+html.fx .fx-market.is-drawn:not(.is-reading) .fx-market__dot::after { animation: fx-ping 1.6s var(--fx-out) 3; }
+@keyframes fx-ping { from { opacity: .9; scale: .6; } to { opacity: 0; scale: 2.6; } }
+
+/* the crosshair, only while a mouse reads the line */
+.fx-market__cross { position: absolute; width: 0; height: 0; opacity: 0; transition: opacity .25s ease; }
+.fx-market__cross::before { content: ""; position: absolute; left: 0; top: -100vh; height: 200vh; width: 1.5px; translate: -.75px 0;
+  background: linear-gradient(to bottom, transparent, rgb(var(--fx-gold) / .9) 45%, rgb(var(--fx-gold) / .9) 55%, transparent); }
+.fx-market__cross::after { content: ""; position: absolute; top: 0; left: -200vw; width: 400vw; height: 1px; translate: 0 -.5px;
+  background: rgb(255 255 255 / .28); }
+.fx-market { overflow: hidden; }
+.fx-market.is-reading .fx-market__cross { opacity: 1; }
+.fx-market.is-reading .fx-market__dot { transition: top .12s linear; }
+
+/* ---------------------------------------------------------------- the hero photograph drifts with the pointer */
+html.fx main > .hero :is(.hero__media > img, > .hero__bg) {
+  transform: translate3d(var(--fx-px, 0px), var(--fx-py, 0px), 0) scale(1.03);
+  transition: transform 1.4s var(--fx-out);
+}
+
+/* ---------------------------------------------------------------- ticker board */
+.fx-flip { font-variant-numeric: tabular-nums; }
+.eyebrow .fx-flip { white-space: nowrap; }
+
+/* ---------------------------------------------------------------- bar-chart photo reveal */
+.fx-bars { position: absolute; inset: 0; z-index: 3; display: flex; align-items: flex-end; pointer-events: none; border-radius: inherit; overflow: hidden; }
+.fx-bars > i { flex: 1 1 0; height: 100%; background: rgb(var(--fx-navy)); transform-origin: 50% 100%;
+  box-shadow: inset 0 3px 0 rgb(var(--fx-gold)), inset -1px 0 0 rgb(255 255 255 / .06); }
+.fx-bars-go > .fx-bars > i { animation: fx-bar 1.15s var(--fx-io) var(--d, 0ms) both; }
+@keyframes fx-bar {
+  0%   { transform: scaleY(1); }
+  42%  { transform: scaleY(var(--h)); }
+  58%  { transform: scaleY(var(--h)); }
+  100% { transform: scaleY(0); }
+}
+.fx-bars-host > img, .fx-bars-host > .frame__img:not([hidden]) { transform: scale(1.14); }
+.fx-bars-go > img, .fx-bars-go > .frame__img:not([hidden]) { animation: fx-photo-settle 1.6s var(--fx-out) .25s both; }
+@keyframes fx-photo-settle { from { transform: scale(1.14); } to { transform: scale(1); } }
+
+/* ---------------------------------------------------------------- the program's photograph wipes across */
+.frame__img.fx-under[hidden] { display: block !important; z-index: 0; }
+.frame__img.fx-wipe { z-index: 1; animation: fx-wipe .7s var(--fx-io) both; }
+@keyframes fx-wipe {
+  from { clip-path: inset(0 0 0 100%); transform: scale(1.08); }
+  to   { clip-path: inset(0 0 0 0); transform: scale(1); }
+}
+
+/* the rows: a gold rule draws under the row the pointer is on */
+@media (hover: hover) and (pointer: fine) {
+  html.fx .rows > li { position: relative; }
+  html.fx .rows > li::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: rgb(var(--fx-gold));
+    transform: scaleX(0); transform-origin: 100% 50%; transition: transform .55s var(--fx-io); }
+  html.fx .rows > li:hover::after { transform: scaleX(1); transform-origin: 0 50%; }
+}
+
+/* ---------------------------------------------------------------- the qualifier's steps join with a gold line */
+html.fx .fx-steps { position: relative; }
+html.fx .fx-steps::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, rgb(var(--fx-gold)), rgb(var(--fx-gold) / .85) 70%, rgb(var(--fx-gold)));
+  box-shadow: 0 0 14px rgb(var(--fx-gold) / .55); transform: scaleX(0); transform-origin: 0 50%; }
+html.fx .fx-steps-in::before { animation: fx-join 1.6s var(--fx-io) .15s both; }
+@keyframes fx-join { 0% { transform: scaleX(0); opacity: 1; } 75% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@media (max-width: 639px) { html.fx .fx-steps::before { display: none; } }
+
+/* ---------------------------------------------------------------- gold foil glint */
+.fx-glint-host { isolation: isolate; overflow: hidden; }
+.fx-glint { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; overflow: hidden; }
+:is(.portrait, .split-photo, .pair-photo, .frame--photo, .tile__media) > .fx-glint { z-index: 2; }
+.fx-glint::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 60%;
+  background: linear-gradient(105deg, transparent 0%, rgb(255 246 220 / 0) 30%, rgb(255 246 220 / .55) 50%, rgb(255 246 220 / 0) 70%, transparent 100%);
+  transform: translateX(-120%) skewX(-12deg); }
+:is(.portrait, .split-photo, .pair-photo, .frame--photo, .tile__media) > .fx-glint::before {
+  background: linear-gradient(105deg, transparent 0%, rgb(var(--fx-gold) / 0) 30%, rgb(255 236 180 / .32) 50%, rgb(var(--fx-gold) / 0) 70%, transparent 100%);
+  mix-blend-mode: screen; }
+@media (hover: hover) and (pointer: fine) {
+  html.fx .fx-glint-host:hover > .fx-glint::before { animation: fx-glint .95s var(--fx-out) both; }
+}
+html.fx .fx-glint-once > .fx-glint::before { animation: fx-glint 1.1s var(--fx-out) both; }
+@keyframes fx-glint { from { transform: translateX(-120%) skewX(-12deg); } to { transform: translateX(260%) skewX(-12deg); } }
+
+/* ---------------------------------------------------------------- graph paper under the pointer */
+.fx-grid-host { isolation: isolate; }
+.fx-grid { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .6s ease;
+  --fx-grid-c: rgb(var(--fx-navy) / .10);
+  background-image:
+    linear-gradient(to right, var(--fx-grid-c) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--fx-grid-c) 1px, transparent 1px);
+  background-size: 44px 44px; background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), #000 0%, rgb(0 0 0 / .5) 40%, transparent 72%);
+          mask-image: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), #000 0%, rgb(0 0 0 / .5) 40%, transparent 72%); }
+:is(.site-foot, .ground-inverse, .hero__over > :first-child) > .fx-grid { --fx-grid-c: rgb(var(--fx-gold) / .26); }
+.hero__over > :first-child > .fx-grid { border-radius: inherit; background-size: 28px 28px; }
+@media (hover: hover) and (pointer: fine) {
+  html.fx .fx-grid-host:hover > .fx-grid { opacity: 1; }
+}
+
+/* ---------------------------------------------------------------- reduced motion: everything rests */
+@media (prefers-reduced-motion: reduce) {
+  .fx-market__dot::after, .fx-bars, .fx-glint, .fx-grid { animation: none; display: none; }
+  html.fx main > .hero :is(.hero__media > img, > .hero__bg) { transform: none; transition: none; }
+}

@@ -1,0 +1,443 @@
+/* =============================================================
+   AZSIC — site.css
+   The page CSS on top of the taste-skill kit (assets/system.css,
+   assets/motion/motion.css, assets/layout/layout.css).
+   Palette: AZSIC's own navy and gold (start.mjs brand), type: Red Hat.
+   ============================================================= */
+
+:root {
+  --p-bg: #FFFFFF; --p-surface: #F4F5F7; --p-ink: #0C1A34; --p-muted: #4A5468;
+  --p-accent: #A8841F; --p-accent-ink: #0C1A34; --p-action: #A8841F; --p-action-ink: #0C1A34;
+  --p-inv-bg: #0C1A34; --p-inv-surface: #1D2A42; --p-inv-ink: #FFFFFF; --p-inv-muted: #A3A8B2;
+  --p-inv-accent: #C39A29; --p-inv-accent-ink: #0C1A34; --p-inv-action: #C39A29; --p-inv-action-ink: #0C1A34;
+  --font-display: "Red Hat Display", system-ui, sans-serif;
+  --font-text: "Red Hat Text", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --gold: #C39A29;
+}
+
+/* The original AZSIC logo, unchanged: the name in DM Serif Display, a gold rule, the full name in DM Sans capitals. */
+@font-face { font-family: "DM Serif Display"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/DMSerifDisplay-Regular.ttf") format("truetype"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 100 1000; font-display: swap; src: url("fonts/DMSans-VariableFont_opsz_wght.ttf") format("truetype"); }
+.logo { display: inline-flex; align-items: center; gap: 14px; color: #0C1A34; text-decoration: none; flex-shrink: 0; letter-spacing: 0; }
+.logo .logo-mark { transition: color var(--dur-2, 240ms) var(--ease-out, ease-out); }
+.logo:hover .logo-mark { color: #C39A29; }
+.logo-mark { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 26px; letter-spacing: -0.025em; line-height: 1; color: inherit; }
+.logo-rule { display: inline-block; width: 1px; height: 26px; background: #C39A29; flex-shrink: 0; }
+.logo-sub { display: flex; flex-direction: column; justify-content: center; gap: 2px; font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 0.26em; line-height: 1.45; text-transform: uppercase; color: #4A5468; }
+.logo-sub span { white-space: nowrap; }
+.logo--reversed { color: #fff; }
+.logo--reversed .logo-sub { color: rgba(255,255,255,0.6); }
+
+/* ---------------------------------------------------------------- peek list (the program)
+   rows left, one photograph right that swaps to the row under the pointer (system.js) */
+[data-peek] .frame { min-height: 0; height: 100%; }
+.peek-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-5); row-gap: var(--s-2); padding-block: var(--s-5); }
+.peek-rows li > p { grid-column: 1; color: var(--muted); max-width: 46ch; margin: 0; }
+.peek-rows .rows__name { font: 500 var(--t-card)/1.3 var(--font-text); }
+.peek-rows .rows__value { grid-column: 2; grid-row: 1; color: var(--muted); font-size: var(--t-small); }
+.peek-rows .link { grid-column: 1; justify-self: start; font-size: var(--t-small); }
+@media (min-width: 1024px) { #program .frame { height: 100%; } }
+@media (max-width: 1023px) { #program .frame { aspect-ratio: 4 / 3; height: auto; } }
+
+/* ---------------------------------------------------------------- moments (assets/moments, built by hand)
+   word-highlight: the statement's words go from a faint ink to full ink as its section crosses the
+   screen; picture-develops: a photograph comes up once out of a faint grey print. Without script,
+   or before the loader runs, both read finished. */
+.statement { font: var(--display-weight) clamp(34px, 3.6vw + 14px, 68px)/1.1 var(--font-display); letter-spacing: -0.025em; margin: 0; max-width: 21ch; text-wrap: pretty; }
+.wh-live .statement .w { color: color-mix(in oklab, var(--ink) 50%, var(--bg)); transition: color 200ms linear; }
+.wh-live .statement .w.is-lit { color: var(--ink); }
+.statement-by { margin-top: var(--s-7); }
+.pd-wait:not(.is-developed) img { filter: grayscale(1) contrast(.55) brightness(1.28); }
+.pd-wait.is-developed img { transition: filter 1600ms cubic-bezier(.22,1,.36,1); }
+@media (prefers-reduced-motion: reduce) { .wh-live .statement .w { color: var(--ink); } .pd-wait img { filter: none !important; } }
+
+/* ---------------------------------------------------------------- numbered units (the curriculum) */
+.units { list-style: none; margin: var(--s-6) 0 0; padding: 0; counter-reset: unit; }
+.units li { counter-increment: unit; display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: baseline; padding-block: var(--s-4); border-bottom: 1px solid var(--line); font-size: var(--t-body); }
+.units li::before { content: counter(unit, decimal-leading-zero); font: 500 var(--t-label)/1 var(--font-text); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- split frame filling its column */
+.split-photo { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); height: 100%; min-height: 360px; }
+.split-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+@media (max-width: 1023px) { .split-photo { height: auto; min-height: 0; aspect-ratio: 4 / 3; margin-top: var(--s-6); } }
+
+/* ---------------------------------------------------------------- a pair of photographs, tops level */
+.pair-photo { display: block; position: relative; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 4 / 3; background: var(--surface); }
+.pair-photo > img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+
+/* ---------------------------------------------------------------- people: a row of portraits (the officers) */
+.people { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gutter); }
+.people .tile__media { --tile-ratio: 4 / 5; }
+.people .tile__media > img { object-position: var(--pos, 50% 25%); }
+.person-role { color: var(--muted); font-size: var(--t-small); margin-top: calc(-1 * var(--s-3)); }
+@media (max-width: 1023px) { .people { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 639px)  { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); } }
+
+/* ---------------------------------------------------------------- bios (team, contributors) */
+.bio { display: grid; gap: var(--s-4); }
+.bio p { margin: 0; max-width: 62ch; }
+.bio .t-lead { color: var(--ink); }
+.bio__meta { display: grid; gap: var(--s-1); }
+.bio__role { color: var(--muted); }
+.bio__note { color: var(--muted); font-size: var(--t-small); }
+.bio__impact { padding: var(--s-5) var(--s-6); background: var(--p-surface); border-radius: var(--r-md); }
+.bio__impact p { color: var(--ink); }
+.portrait { position: relative; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 1 / 1; background: var(--surface); }
+.portrait > img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 30%); }
+@media (max-width: 1023px) { .portrait { margin-top: var(--s-6); max-width: 480px; } }
+
+/* ---------------------------------------------------------------- competition cards and facts */
+.facts { display: grid; margin: var(--s-5) 0 0; }
+.facts > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s-4); padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--muted); font-size: var(--t-small); }
+.facts dd { margin: 0; }
+.comp { display: flex; flex-direction: column; gap: var(--s-4); }
+.comp > p { margin: 0; }
+.comp .link { margin-top: auto; align-self: flex-start; }
+
+/* ---------------------------------------------------------------- Wildcat Tank */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); counter-reset: step; }
+.step { display: grid; align-content: start; gap: var(--s-3); padding-top: var(--s-5); border-top: 2px solid var(--ink); }
+.step__n { font: 500 var(--t-label)/1 var(--font-text); color: var(--muted); font-variant-numeric: tabular-nums; }
+.step h3 { font: 500 var(--t-card)/1.3 var(--font-text); margin: 0; }
+.step p { margin: 0; }
+.step--bonus { border-top-color: var(--gold); }
+@media (max-width: 1023px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-6); } }
+@media (max-width: 639px)  { .steps { grid-template-columns: 1fr; } }
+
+.questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+.question { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--s-3); padding: var(--s-5); background: var(--surface); border-radius: var(--r-md); }
+.question span { font: 500 var(--t-label)/1.6 var(--font-text); color: var(--muted); }
+.question p { margin: 0; }
+@media (max-width: 639px) { .questions { grid-template-columns: 1fr; } }
+
+.score-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: var(--s-3); border-bottom: 2px solid var(--ink); }
+.score-head h3 { font: 500 var(--t-card)/1.3 var(--font-text); margin: 0; }
+.score-head span { font: var(--display-weight) var(--t-h3)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.score { list-style: none; margin: 0; padding: 0; }
+.score li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-5); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.score b { font-weight: 500; }
+.score em { font-style: normal; font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 500; }
+.score p { grid-column: 1 / -1; margin: 0; color: var(--muted); max-width: 62ch; }
+
+/* ---------------------------------------------------------------- partner logo panel */
+.logo-panel { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--p-surface); border-radius: var(--r-lg); padding: var(--s-8); }
+.logo-panel img { width: min(100%, 360px); height: auto; }
+
+/* ---------------------------------------------------------------- forms */
+.form-panel { background: var(--p-surface); border-radius: var(--r-lg); padding: var(--s-7); }
+@media (max-width: 639px) { .form-panel { padding: var(--s-5); } }
+.form .form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+@media (max-width: 639px) { .form .form__row { grid-template-columns: 1fr; } }
+.form select, .form textarea { width: 100%; }
+.contacts { display: grid; gap: var(--s-5); margin-top: var(--s-6); }
+.contacts > div { display: grid; gap: 2px; padding-bottom: var(--s-5); border-bottom: 1px solid var(--line); }
+.contacts b { font-weight: 500; font-size: var(--t-card); }
+.contacts span { color: var(--muted); font-size: var(--t-small); }
+.contacts a { justify-self: start; margin-top: var(--s-1); }
+
+/* ---------------------------------------------------------------- footer: contacts beside the address */
+.foot-contacts { display: grid; gap: var(--s-3); }
+.foot-contacts p { margin: 0; }
+.foot-contacts span { color: var(--muted); }
+.footer__note { color: var(--muted); font-size: var(--t-small); max-width: 72ch; }
+
+/* ---------------------------------------------------------------- fixes after the first shoot */
+.person > span { display: grid; gap: 2px; }
+.person__name { font-weight: 500; }
+.person__role { color: var(--muted); }
+.statement-by img { width: 48px; height: 48px; }
+/* the pair fills what the screen leaves under its head row (1024 and up) */
+@media (min-width: 1024px) {
+  .grid.fill > .pair-photo { aspect-ratio: auto; height: 100%; min-height: 320px; }
+}
+.people .tile__media { --tile-ratio: 2 / 3; }
+@media (max-width: 639px) { .people .tile__media { --tile-ratio: 4 / 5; } }
+.footer__address span { display: block; color: var(--muted); font: 400 var(--t-body)/1.5 var(--font-text); letter-spacing: 0; margin-bottom: var(--s-2); }
+
+/* ---------------------------------------------------------------- tablet and phone screens (check.mjs round 1) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #curriculum, #overview { --h: 2; }
+  #wildcat-tank .grid > .pair-photo { grid-column: auto / span 6; }
+  #mentors .grid > .tile.span-4 { grid-column: auto / span 4; }
+  .people { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .people .tile__media { --tile-ratio: 1 / 1; }
+  #wildcat-tank .grid > .pair-photo { aspect-ratio: 4 / 5; }
+}
+@media (max-width: 639px) {
+  #program, #curriculum, #officers { --hm: 2; }
+  #wildcat-tank .grid > .pair-photo + .pair-photo { display: none; }
+  #wildcat-tank .grid > .pair-photo { aspect-ratio: 4 / 3; }
+  .people .tile__media { --tile-ratio: 2 / 3; }
+  /* the mentors as rows: portrait left, name right */
+  #mentors .grid { row-gap: var(--s-4); }
+  #mentors .grid > .tile.span-4 { grid-column: 1 / -1; }
+  #mentors .tile { grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-1); align-items: center; align-content: center; }
+  #mentors .tile .tile__media { grid-row: 1 / span 2; }
+  #mentors .tile .person-role { margin-top: 0; }
+  /* the film hero's box runs across the frame's foot */
+  .hero--film .hero__over { padding: 0; }
+  .hero--film .hero__over > :first-child { padding: var(--s-5) 20px; border-radius: 0; }
+}
+/* the film hero's box: room for a three-line headline at 1440 */
+@media (min-width: 1024px) {
+  .hero--film .hero__over > :first-child { max-width: 680px; }
+  .hero--film .hero__over h1 { max-width: 17ch; }
+}
+.peek-rows li { padding-block: var(--s-4); }
+
+/* the legal row: the links, then the note on its own line from the left line */
+.footer__legal { flex-wrap: wrap; row-gap: var(--s-2); }
+.footer__legal .footer__note { flex-basis: 100%; }
+.tile__name { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; margin: 0; }
+/* the program at the tablet: the four rows two by two, the photograph wide under them, one screen */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #program .peek-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  #program .frame { aspect-ratio: 16 / 9; }
+}
+
+/* the statement beside the founder's portrait */
+#why .grid { align-items: start; }
+#why .portrait { aspect-ratio: 4 / 5; }
+@media (max-width: 1023px) { #why .portrait { display: none; } }
+/* the program on a short laptop screen (1024x768): the line under the heading goes */
+@media (min-width: 1024px) and (max-height: 800px) { #program .section-head p { display: none; } }
+/* the film hero's box at the tablet: on the left, not a band across the frame */
+@media (min-width: 640px) and (max-width: 1023px) { .hero--film .hero__over > :first-child { justify-self: start; max-width: 560px; } }
+/* the officers at the tablet: five across */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .people { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-3); }
+  .people .tile__media { --tile-ratio: 3 / 4; }
+}
+@media (min-width: 1024px) { #why .person img { display: none; } }
+
+/* ---------------------------------------------------------------- inner pages (check.mjs round 2) */
+/* advisors: words beside a 4:5 portrait, one screen from 1280 and two below */
+.advisor .portrait { aspect-ratio: 4 / 5; }
+@media (max-width: 639px) { .advisor { --hm: 2; } }
+@media (max-width: 1023px) { .advisor .portrait { max-width: 200px; } }
+/* MidFirst: the logo panel takes the screen's height beside the words */
+@media (min-width: 1024px) {
+  #midfirst .logo-panel { aspect-ratio: auto; height: 100%; }
+}
+/* the qualifier's four steps stand as tall panels under the heading */
+@media (min-width: 1024px) {
+  .steps.fill { align-items: stretch; }
+  .steps.fill .step { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-6); border-top: 0; border-radius: var(--r-lg); background: var(--p-bg); box-shadow: inset 0 3px 0 var(--ink); }
+  .steps.fill .step--bonus { box-shadow: inset 0 3px 0 var(--gold); }
+  .steps.fill .step__n { font: var(--display-weight) var(--t-h3)/1 var(--font-display); color: var(--ink); }
+  .steps.fill .step h3 { margin-top: auto; padding-top: var(--s-8); }
+}
+/* judging: one screen from 1280; below, two screens with the rounds stacked */
+@media (max-width: 1023px) { #judging .grid > div + div { margin-top: var(--s-8); } }
+@media (max-width: 639px) { #judging { --hm: 2; } }
+/* round 3: Andrew's words fit one screen from 1024; tablet portraits larger; overflow fixes */
+@media (min-width: 640px) and (max-width: 1023px) { .advisor .portrait { max-width: 400px; } }
+@media (min-width: 1024px) { #midfirst .grid.fill { align-items: stretch; } #midfirst .grid.fill > * { min-height: 0; } }
+@media (min-width: 1024px) and (max-height: 800px) { #overview .section-head p { display: none; } }
+@media (max-width: 639px) {
+  #overview, #qualifier, #founder { --hm: 2; }
+  .hero--photo .hero__facts { display: none; }
+}
+#midfirst .logo-panel { background: var(--p-bg); }
+/* the nav at 1024 to 1279: the Contact word gives way to the button (contact sits in every footer) */
+@media (min-width: 1024px) and (max-width: 1279px) { .nav__actions > .nav__link { display: none; } }
+/* a photo hero that also carries a notice keeps a shorter photograph on a phone */
+@media (max-width: 639px) { .hero--photo:has(.hero-notice) { --photo: 38svh; } }
+/* index officers: three across on a tablet, so the row fills its screen */
+@media (min-width: 640px) and (max-width: 1023px) { .people { grid-template-columns: repeat(3, minmax(0, 1fr)); } .people .tile__media { --tile-ratio: 3 / 4; } }
+/* round 4 (consistency): the competitions as two cards filling their screen */
+.comp.card { gap: var(--s-4); padding: var(--s-7); background: var(--p-bg); border: 0; }
+.comp.card > h3 { font-size: var(--t-h3); }
+@media (min-width: 1024px) { .comp-row { align-items: stretch; } }
+@media (max-width: 639px) {
+  .comp.card { padding: var(--s-5); }
+  #competitions .group .split-photo { aspect-ratio: 16 / 9; }
+  main > :is(section, .section) > .wrap > .grid.fill { flex: 1 0 auto; }
+}
+/* a tablet: a split's photograph under its words takes what the screen leaves */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .grid.fill:has(> .split-photo) { display: flex; flex-direction: column; }
+  .grid.fill > .split-photo { flex: 1 1 0; aspect-ratio: auto; min-height: 240px; }
+}
+/* the closing at a tablet: a shorter photograph so the footer is one screen */
+@media (min-width: 640px) and (max-width: 1023px) { .closing__cta > .close__media { min-height: 128px; } }
+/* round 5 (consistency SR-2): on a tablet every section is exactly one or two screens */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #founder, [data-page="team"] #officers { --h: 2; }
+  .hero--photo { --photo: min(56svh, 80vw); }
+}
+
+/* the team's officers: one height a row */
+[data-page="team"] #officers .grid { align-items: stretch; }
+/* round 6: the competitions on a phone (two screens: heading and photograph, then the two cards) */
+@media (max-width: 639px) {
+  #competitions .group > .fill { flex: none; }
+  .comp > p { display: none; }
+  .comp .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-4); }
+  .comp .facts > div { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .comp.card { padding: var(--s-5); gap: var(--s-3); }
+  .comp.card > h3 { font-size: var(--t-card); }
+  .comp .facts > div { grid-template-columns: 72px minmax(0, 1fr); padding-block: var(--s-2); }
+}
+/* a tall tablet (820x1180): Andrew and the scoring fit one screen */
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) {
+  #andrew, #judging { --h: 1; }
+  #andrew .portrait { max-width: 300px; }
+  #judging .grid > .span-6 { grid-column: 1 / span 6; }
+  #judging .grid > .span-6.start-7 { grid-column: 7 / span 6; margin-top: 0; }
+}
+/* the split hero: Red Hat Display runs wide, so its headline steps down a little to hold 45 characters in three lines */
+.hero--split h1 { font-size: calc(.9 * clamp(40px, 3.048vw + 28.11px, 72px)); }
+
+/* ================================================================ original-copy rebuild (v24) */
+/* the eyebrow: the site's own small labels, with the gold tick the old site had */
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 500 var(--t-label)/1.4 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.eyebrow::before { content: ""; width: 20px; height: 2px; background: var(--gold); flex: none; }
+.section-head { display: flex; flex-direction: column; }
+.section-head > .eyebrow { order: -1; margin-bottom: var(--s-4); }
+.hero__kicker.eyebrow { margin-bottom: var(--s-5); }
+.hero--film .hero__over .eyebrow, .ground-inverse .eyebrow { color: color-mix(in oklab, var(--ink) 75%, transparent); }
+.section-head h2 em { font-style: normal; color: var(--muted); }
+.link--arrow { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; font: inherit; font-weight: 500; color: var(--ink); cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.link--arrow:hover { text-decoration-color: var(--gold); }
+.link--arrow .m-arrow { width: 12px; height: 12px; }
+/* two photographs stacked in one column (about: the curriculum) */
+.photo-stack { display: grid; grid-template-rows: 1fr 1fr; gap: var(--gutter); min-height: 0; }
+.photo-stack > .split-photo { min-height: 0; }
+@media (max-width: 1023px) { .photo-stack { grid-template-rows: auto; } .photo-stack > .split-photo { margin-top: 0; } .photo-stack { margin-top: var(--s-6); } }
+/* competitions: the card's small label and its foot row */
+.comp__label { margin: 0; font: 500 var(--t-label)/1.4 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.comp__foot { display: flex; align-items: center; gap: var(--s-4); margin-top: auto; padding-top: var(--s-2); flex-wrap: wrap; }
+.comp .comp__foot .link { margin-top: 0; }
+.pill { display: inline-flex; align-items: center; height: 28px; padding-inline: 12px; border-radius: 999px; background: var(--p-surface); font-size: var(--t-label); font-weight: 500; }
+/* the finals rows a step tighter */
+.rows--tight li { padding-block: var(--s-3); }
+.rows--tight li > p { max-width: 64ch; }
+/* judging: three score cards a round, filling their screen */
+.judge-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-5); }
+.judge { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-6); border-radius: var(--r-lg); background: var(--p-bg); }
+.judge h4 { margin: 0; font: 500 var(--t-card)/1.3 var(--font-text); }
+.judge p { margin: 0; color: var(--muted); }
+.judge .judge__pts { color: var(--ink); font: var(--display-weight) var(--t-h3)/1 var(--font-display); }
+.judge__pts span { font: 500 var(--t-label)/1 var(--font-text); color: var(--muted); }
+.score-head span { font-size: var(--t-card); }
+@media (min-width: 1024px) and (min-height: 821px) { .judge-row.fill { align-items: stretch; flex: 1 1 0; } }
+@media (max-width: 1023px) { .judge-row { grid-template-columns: 1fr; } }
+/* a column whose last block (a photograph) takes what is left */
+.col-fill { display: flex; flex-direction: column; min-height: 0; }
+.col-fill > .split-photo { flex: 1 1 0; margin-top: var(--s-6); }
+/* contact: the location under the two contacts */
+.location { margin-top: var(--s-7); display: grid; gap: var(--s-2); }
+.location p { margin: 0; }
+.location__name { font: 500 var(--t-card)/1.3 var(--font-text); }
+.location__addr { color: var(--muted); }
+.form-panel__intro { margin: var(--s-3) 0 var(--s-6); color: var(--muted); }
+.eyebrow-h { font-size: var(--t-h2); }
+/* the officers: five portraits, each opening its bio */
+#team-members .people { align-content: center; }
+.officer { display: flex; flex-direction: column; gap: var(--s-2); }
+.officer .tile__name { margin-top: var(--s-3); }
+.officer .person-role { margin-top: 0; }
+.officer__more { margin-top: var(--s-2); align-self: flex-start; font-size: var(--t-small); }
+/* the bio sheet: a native popover over a dimmed page */
+.sheet { position: fixed; inset: 0; margin: auto; width: min(880px, calc(100vw - 32px)); max-height: min(86vh, 760px); padding: 0; border: 0; border-radius: var(--r-lg); background: var(--p-bg); color: var(--p-ink); overflow: auto; box-shadow: 0 30px 80px rgb(12 26 52 / .35); }
+.sheet:popover-open { display: grid; grid-template-columns: 2fr 3fr; }
+.sheet--text:popover-open { grid-template-columns: 1fr; width: min(720px, calc(100vw - 32px)); }
+.sheet::backdrop { background: rgb(12 26 52 / .6); }
+.sheet__photo { position: relative; min-height: 320px; background: var(--p-surface); }
+.sheet__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sheet__body { padding: var(--s-8) var(--s-7); display: grid; gap: var(--s-4); align-content: start; }
+.sheet__body h2 { margin: 0; font-size: var(--t-h3); }
+.sheet__body p { margin: 0; }
+.sheet__close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 999px; background: var(--p-bg); color: var(--p-ink); font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgb(12 26 52 / .15); }
+@media (max-width: 639px) { .sheet:popover-open { grid-template-columns: 1fr; } .sheet__photo { min-height: 260px; } .sheet__body { padding: var(--s-6) var(--s-5); } }
+/* the footer: navy, the lockup and the school line, the nav's words, the legal line */
+.site-foot { padding-block: var(--s-10) var(--s-6); }
+.site-foot__top { align-items: end; row-gap: var(--s-5); }
+.site-foot__line { margin: 0; font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: var(--display-tracking); text-align: right; }
+@media (max-width: 1023px) { .site-foot__line { justify-self: start; text-align: left; } }
+.site-foot .footer__nav { border-top-color: var(--line); }
+.site-foot .footer__note { color: var(--muted); }
+/* v24 layout round 1 */
+.hero--film .hero__over h1 { max-width: none; font-size: calc(.9 * clamp(40px, 3.048vw + 28.11px, 72px)); }
+.hero--split h1 { font-size: calc(.8 * clamp(40px, 3.048vw + 28.11px, 72px)); }
+@media (max-width: 1023px) { #quote .portrait { display: none; } }
+@media (min-width: 1024px) { #quote .person img { display: none; } }
+.score-head h2 { margin: 0; font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: 0; }
+#judging-finals .group { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; }
+@media (min-width: 1024px) and (max-width: 1279px) { .people .tile__media { --tile-ratio: 9 / 16; } }
+@media (max-width: 639px) {
+  [data-page="team"] .hero--photo { --photo: 58svh; }
+  .hero--photo:has(.hero-notice) { --photo: 35svh; }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .hero--photo:has(.hero-notice) { --photo: min(52svh, 80vw); } }
+/* v24 layout round 2: short laptop screens and tablets */
+#finals > .wrap > .group, #curveballs > .wrap > .group, #judging > .wrap > .group { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; }
+#finals .group > .grid.fill, #curveballs .questions.fill { flex: 1 1 0; }
+@media (min-width: 1024px) {
+  #curveballs .questions { align-content: stretch; }
+  #curveballs .question { align-content: start; padding: var(--s-6); }
+}
+@media (min-width: 1024px) and (max-height: 820px) {
+  #what, #finals, #qualifier, #judging { --h: 2; }
+}
+@media (max-width: 1023px), (min-width: 1024px) and (max-height: 820px) {
+  .comp .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-4); }
+  .comp .facts > div { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (max-width: 639px) { #message { --hm: 2; } }
+/* v24 layout round 3 */
+.group > .split-photo.fill { min-height: 200px; }
+@media (min-width: 640px) and (max-width: 1023px) { #finals, #judging { --h: 2; } }
+@media (max-width: 639px) {
+  #finals, #curveballs { --hm: 2; }
+  .judge { padding: var(--s-5); gap: var(--s-2); }
+  .judge-row { gap: var(--s-4); }
+}
+/* v24 layout round 4 */
+.hero--film .hero__over h1 { font-size: calc(.84 * clamp(40px, 3.048vw + 28.11px, 72px)); }
+@media (min-width: 1024px) { .hero--film .hero__over > :first-child { max-width: 760px; } }
+@media (min-width: 1024px) and (max-height: 820px) {
+  #curriculum { --h: 2; }
+  .comp.card { gap: var(--s-2); }
+  .comp .facts > div { padding-block: var(--s-1); }
+  .comp .facts { margin-top: var(--s-2); }
+}
+@media (max-width: 639px) { .hero--film .hero__over h1 { font-size: 31px; } }
+.site-foot__line { font-size: clamp(18px, 1.6vw, 24px); }
+.officer .tile__media { overflow: hidden; }
+.officer .tile__media > img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 1024px) { .photo-stack { align-self: stretch; height: 100%; } }
+
+/* Small phones: the original logo, the Contact button and the menu button don't fit on one line,
+   so Contact moves into the menu sheet (as on the original site's phone header). */
+@media (max-width: 429px) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
+}
+
+/* v26: the split hero (About, Contact) with larger type, centred against its tall photograph */
+@media (min-width: 1024px) {
+  .hero--split .hero__text { align-self: center; grid-column: 1 / span 6; }
+  .hero--split h1 { font-size: clamp(52px, 4vw + 8px, 66px); line-height: 1.02; }
+  .hero--split .hero__lead { font-size: clamp(18px, 0.55vw + 12px, 22px); line-height: 1.55; max-width: 30em; }
+  .hero--split .hero__kicker { font-size: 14px; }
+}
+
+/* v26: the competitions heading beside its photograph, so the photograph keeps the full screen height */
+@media (min-width: 1024px) {
+  #competitions .comp-intro { align-items: stretch; }
+  #competitions .comp-intro > .section-head { align-self: center; margin-bottom: 0; }
+  #competitions .comp-intro > .split-photo { margin-top: 0; }
+}
+/* v26: very short desktop windows (a zoomed-in browser): the two competition cards keep to one screen */
+@media (min-width: 1024px) and (max-height: 700px) {
+  .comp.card { padding: var(--s-4) var(--s-5); gap: var(--s-2); }
+  .comp .facts > div { padding-block: 2px; }
+}

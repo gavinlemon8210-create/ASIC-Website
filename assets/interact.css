@@ -1,0 +1,118 @@
+/* =============================================================
+   AZSIC — interact.css: the sitewide interaction layer on top of the kit's motion layer.
+   Every hidden or moving state sits under html.ix, which assets/interact.js sets only for a
+   visitor with motion allowed (never under prefers-reduced-motion, never in a headless check).
+   Movement uses the individual translate / scale properties so it composes with the kit's own
+   transforms (button step, card lift, hero entrance) instead of replacing them.
+   ============================================================= */
+
+:root { --ix-ease: cubic-bezier(.2, .7, .2, 1); --ix-gold: 195 154 41; }
+
+/* ---------------------------------------------------------------- page to page: a soft cross-fade */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: ix-nav; }
+::view-transition-old(root) { animation: ix-vt-out .26s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: ix-vt-in .55s var(--ix-ease) both; }
+@keyframes ix-vt-out { to { opacity: 0; translate: 0 -10px; } }
+@keyframes ix-vt-in { from { opacity: 0; translate: 0 16px; } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
+/* ---------------------------------------------------------------- reading progress: a gold line under the nav */
+.ix-progress { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 60; pointer-events: none;
+  background: rgb(var(--ix-gold)); transform-origin: 0 50%; scale: 0 1; }
+
+/* ---------------------------------------------------------------- the nav steps aside while reading down */
+html.ix .nav { transition: translate .45s var(--ix-ease), box-shadow .3s ease; }
+html.ix .nav.ix-nav-solid { box-shadow: 0 6px 24px rgb(12 26 52 / .07); }
+html.ix .nav.ix-nav-hide:not(.is-open):not(:focus-within) { translate: 0 -100%; }
+
+/* ---------------------------------------------------------------- scroll reveals */
+html.ix .rv { opacity: 0; translate: 0 28px;
+  transition: opacity .75s var(--ix-ease) var(--d, 0ms), translate .9s var(--ix-ease) var(--d, 0ms); }
+html.ix .rv.rv-in { opacity: 1; translate: 0 0; }
+
+/* a photograph opens like a curtain from the bottom while it rises */
+html.ix .rv.rv--photo { opacity: 1; translate: 0 48px; clip-path: inset(22% 0 0 0 round var(--r-lg, 16px));
+  transition: clip-path 1.15s var(--ix-ease) var(--d, 0ms), translate 1.15s var(--ix-ease) var(--d, 0ms); }
+html.ix .rv.rv--photo.rv-in { translate: 0 0; clip-path: inset(0 0 0 0 round var(--r-lg, 16px)); }
+
+/* the eyebrow's gold tick draws in from the left */
+html.ix .eyebrow.rv::before { scale: 0 1; transform-origin: 0 50%; transition: scale .6s var(--ix-ease) calc(var(--d, 0ms) + 150ms); }
+html.ix .eyebrow.rv.rv-in::before { scale: 1 1; }
+
+/* a heading rises word by word out of its own line */
+html.ix .ix-words { opacity: 1; }
+.ix-w { display: inline-block; overflow: hidden; vertical-align: top; padding: .08em 0 .14em; margin: -.08em 0 -.14em; }
+html.ix .ix-words .ix-wi { display: inline-block;
+  transition: translate .9s var(--ix-ease) calc(var(--d, 0ms) + var(--i, 0) * 38ms); }
+html.ix .ix-words.rv:not(.rv-in) .ix-wi { translate: 0 112%; }
+
+/* ---------------------------------------------------------------- photographs drift as the page scrolls */
+@supports (animation-timeline: view()) {
+  html.ix :is(.split-photo, .frame--photo, .photo-stack .split-photo):not([data-moment]) > img,
+  html.ix .portrait:not([data-moment]) img {
+    scale: 1.12; animation: ix-drift linear both; animation-timeline: view(); animation-range: cover;
+    transition: scale 1s var(--ix-ease);
+  }
+  html.ix :is(.hero--film .hero__media > img, .hero--split .hero__media > img, .hero--photo > .hero__bg) {
+    scale: 1.08; animation: ix-lift linear both; animation-timeline: view(); animation-range: exit;
+  }
+}
+@keyframes ix-drift { from { translate: 0 -5%; } to { translate: 0 5%; } }
+@keyframes ix-lift { from { translate: 0 0; } to { translate: 0 4%; } }
+
+@media (hover: hover) and (pointer: fine) {
+  html.ix .split-photo:not([data-moment]):hover > img { scale: 1.16; }
+
+  /* the officer cards: the portrait leans in */
+  .officer .tile__media img { transition: scale .8s var(--ix-ease); }
+  .officer:hover .tile__media img { scale: 1.05; }
+
+  /* the numbered rows: the name steps over, the number turns gold */
+  .rows > li .rows__name { transition: translate .35s var(--ix-ease), color .25s ease; }
+  .rows > li:hover .rows__name { translate: 6px 0; }
+  .rows > li .rows__value { transition: color .25s ease; }
+  .rows > li:hover .rows__value { color: rgb(var(--ix-gold)); }
+
+  /* the curveball questions and the curriculum units */
+  :is(.questions, .units) > li { transition: translate .35s var(--ix-ease); }
+  :is(.questions, .units) > li:hover { translate: 6px 0; }
+}
+
+/* ---------------------------------------------------------------- cards: a gold light follows the pointer */
+.ix-glow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1; opacity: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--ix-gold) / .16), transparent 62%);
+  box-shadow: inset 0 0 0 1px rgb(var(--ix-gold) / .38);
+  transition: opacity .35s ease; }
+.ix-host:hover > .ix-glow { opacity: 1; }
+
+/* ---------------------------------------------------------------- numbers count up once */
+.ix-num { display: inline-block; font-variant-numeric: tabular-nums; text-align: right; }
+
+/* ---------------------------------------------------------------- the bio pop-ups open and close softly */
+.sheet { opacity: 0; translate: 0 18px; scale: .97;
+  transition: opacity .3s ease, translate .45s var(--ix-ease), scale .45s var(--ix-ease),
+    overlay .45s allow-discrete, display .45s allow-discrete; }
+.sheet:popover-open { opacity: 1; translate: 0 0; scale: 1; }
+@starting-style { .sheet:popover-open { opacity: 0; translate: 0 18px; scale: .97; } }
+.sheet::backdrop { background-color: rgb(12 26 52 / 0); backdrop-filter: blur(0);
+  transition: background-color .35s ease, backdrop-filter .35s ease, overlay .35s allow-discrete, display .35s allow-discrete; }
+.sheet:popover-open::backdrop { background-color: rgb(12 26 52 / .6); backdrop-filter: blur(4px); }
+@starting-style { .sheet:popover-open::backdrop { background-color: rgb(12 26 52 / 0); backdrop-filter: blur(0); } }
+.sheet:popover-open .sheet__photo img { animation: ix-sheet-photo 1.2s var(--ix-ease) both; }
+.sheet:popover-open .sheet__body > * { animation: ix-sheet-in .6s var(--ix-ease) both; }
+.sheet:popover-open .sheet__body > :nth-child(2) { animation-delay: .06s; }
+.sheet:popover-open .sheet__body > :nth-child(3) { animation-delay: .12s; }
+.sheet:popover-open .sheet__body > :nth-child(n+4) { animation-delay: .18s; }
+.sheet__close { transition: rotate .3s var(--ix-ease), scale .2s ease; }
+.sheet__close:hover { rotate: 90deg; }
+.sheet__close:active { scale: .92; }
+@keyframes ix-sheet-photo { from { scale: 1.12; } }
+@keyframes ix-sheet-in { from { opacity: 0; translate: 0 12px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .sheet::backdrop { transition: none; translate: none; scale: none; }
+  .sheet:popover-open .sheet__photo img, .sheet:popover-open .sheet__body > * { animation: none; }
+}

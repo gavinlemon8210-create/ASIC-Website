@@ -1,209 +1,179 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Team | AZSIC</title>
-  <meta name="description" content="Meet the student officers of the Arizona Student Investment Council." />
-  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32" />
-  <link rel="icon" href="assets/favicon-256.png" type="image/png" sizes="256x256" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="style.css?v=22" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Team | AZSIC</title>
+<meta name="description" content="Meet the student officers of the Arizona Student Investment Council.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Team | AZSIC">
+<meta property="og:description" content="Meet the student officers of the Arizona Student Investment Council.">
+<meta property="og:image" content="https://azsic.org/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/favicon-256.png" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://azsic.org/team">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css?v=27">
+<link rel="stylesheet" href="assets/motion/motion.css?v=27">
+<link rel="stylesheet" href="assets/layout/layout.css?v=27">
+<link rel="stylesheet" href="site.css?v=27">
+<link rel="stylesheet" href="assets/interact.css?v=28">
+<link rel="stylesheet" href="assets/flair.css?v=28">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<link rel="preload" as="image" href="assets/mentorship.jpg">
 </head>
-<body>
+<body data-page="team">
+<!-- type: service (a student investment council at a high school)
+     deal: hero photo (dealt), moments: picture-develops on the officers' portraits
+     palette: AZSIC's own navy #0C1A34 and gold (start.mjs brand), type red-hat, buttons tonal, nav-mega (plain words), footer-dark
+     copy: every word is the site's own, verbatim from the previous pages -->
 
-  <!-- ============================================================
-       NAV
-       ============================================================ -->
-  <header class="nav" id="site-nav">
-    <div class="nav-inner">
-      <a href="index.html" class="logo" aria-label="AZSIC, Arizona Student Investment Council">
-        <span class="logo-mark">AZSIC</span>
-        <span class="logo-rule" aria-hidden="true"></span>
-        <span class="logo-sub">
-          <span>Arizona Student</span>
-          <span>Investment Council</span>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="about.html"         class="nav-link">About</a>
-        <a href="team.html"          class="nav-link">Team</a>
-        <a href="contributors.html"  class="nav-link">Contributors</a>
-        <a href="wildcat-tank.html"  class="nav-link">Wildcat Tank</a>
-        <a href="contact.html"       class="nav-link">Contact</a>
-      </nav>
-      <button class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo logo" href="index.html" aria-label="AZSIC, Arizona Student Investment Council"><span class="logo-mark">AZSIC</span><span class="logo-rule" aria-hidden="true"></span><span class="logo-sub"><span>Arizona Student</span><span>Investment Council</span></span></a>
+    <nav class="nav__links" aria-label="Main navigation">
+      <div class="nav__item"><a class="nav__link" href="about.html">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="team.html" aria-current="page">Team</a></div>
+      <div class="nav__item"><a class="nav__link" href="contributors.html">Contributors</a></div>
+      <div class="nav__item"><a class="nav__link" href="wildcat-tank.html">Wildcat Tank</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="contact.html">Contact</a>
     </div>
-  </header>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Toggle navigation">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
+<main id="top">
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <img class="hero__bg" src="assets/mentorship.jpg" alt="AZSIC members in a curriculum session" style="--ly-pos: 70% 40%; --ly-pos-phone: 60% 40%" fetchpriority="high" data-source="client" data-subject="officers at work">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <p class="eyebrow hero__kicker">Team</p>
+        <h1 id="hero-h">Meet the Team</h1>
+        <p class="hero__lead">The student officers behind the Arizona Student Investment Council.</p>
+      </div>
+    </div></div>
+  </section>
 
-  <!-- ============================================================
-       PAGE HEADER
-       ============================================================ -->
-  <section class="page-header">
-    <div class="container">
-      <div class="page-header-inner" style="max-width: 100%">
-        <div class="eyebrow" data-reveal><span class="tick"></span>Team</div>
-        <h1 class="display" data-reveal style="font-size: clamp(44px, 6vw, 80px); transition-delay:0.08s;">
-          Meet the Team
-        </h1>
-        <p class="page-header-sub" data-reveal style="font-size: clamp(17px, 1.8vw, 22px); max-width: 56ch; transition-delay:0.16s;">
-          The student officers behind the Arizona Student Investment Council.
-        </p>
+  <section class="section" id="team-members" aria-label="Meet the Team">
+    <div class="wrap">
+      <div class="people fill" data-moment="picture-develops" data-edge-free>
+        <article class="tile officer">
+          <div class="tile__media"><img src="assets/member1.jpg" alt="Gavin Lemon" loading="lazy" style="object-position: 50% 20%" data-source="client" data-subject="an officer"></div>
+          <p class="tile__name">Gavin Lemon</p>
+          <p class="person-role">President &amp; Founder</p>
+          <button class="link link--arrow officer__more" type="button" popovertarget="bio-gavin">Learn more<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+        </article>
+        <article class="tile officer">
+          <div class="tile__media"><img src="assets/daniel.jpg" alt="Daniel Hanna" loading="lazy" style="object-position: 50% 25%" data-source="client" data-subject="an officer"></div>
+          <p class="tile__name">Daniel Hanna</p>
+          <p class="person-role">Vice President</p>
+          <button class="link link--arrow officer__more" type="button" popovertarget="bio-daniel">Learn more<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+        </article>
+        <article class="tile officer">
+          <div class="tile__media"><img src="assets/kenneth.jpg" alt="Kenneth Acoba" loading="lazy" style="object-position: 50% 30%" data-source="client" data-subject="an officer"></div>
+          <p class="tile__name">Kenneth Acoba</p>
+          <p class="person-role">Treasurer</p>
+          <button class="link link--arrow officer__more" type="button" popovertarget="bio-kenneth">Learn more<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+        </article>
+        <article class="tile officer">
+          <div class="tile__media"><img src="assets/shriyans.jpg" alt="Shriyans Kasani" loading="lazy" style="object-position: 50% 30%" data-source="client" data-subject="an officer"></div>
+          <p class="tile__name">Shriyans Kasani</p>
+          <p class="person-role">Secretary</p>
+          <button class="link link--arrow officer__more" type="button" popovertarget="bio-shriyans">Learn more<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+        </article>
+        <article class="tile officer">
+          <div class="tile__media"><img src="assets/saliha.jpg" alt="Saliha Brown" loading="lazy" style="object-position: 65% 22%" data-source="client" data-subject="an officer"></div>
+          <p class="tile__name">Saliha Brown</p>
+          <p class="person-role">Social Media Manager</p>
+          <button class="link link--arrow officer__more" type="button" popovertarget="bio-saliha">Learn more<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+        </article>
       </div>
     </div>
   </section>
+</main>
 
+<div class="sheet" id="bio-gavin" popover role="dialog" aria-modal="true" aria-labelledby="bio-gavin-h">
+  <button class="sheet__close" type="button" popovertarget="bio-gavin" popovertargetaction="hide" aria-label="Close">&times;</button>
+  <div class="sheet__photo"><img src="assets/member1.jpg" alt="" loading="lazy" style="object-position: 50% 20%"></div>
+  <div class="sheet__body">
+    <p class="eyebrow">President &amp; Founder</p>
+    <h2 id="bio-gavin-h">Gavin Lemon</h2>
+    <p>Gavin Lemon is the president and founder of the Arizona Student Investment Council, having founded the organization in 2024. Under the mentorship of finance professionals from Rock Martin Private Wealth Management and Edward Jones, Gavin has organized and led AZSIC events including the Willow Canyon Wildcat Tank Competition, drawing over 150 attendees backed by corporate sponsors, and is the author of the organization's investment framework, Thesis-Based Investing. He has previously competed in the YIS Global Stock Pitch, Wharton GYI, and Blue Ocean competitions, having built detailed equity research reports, valuation models, and pitch decks researching companies such as UnitedHealth Group in the process. Gavin manages a personal investment portfolio and shares his market insight and equity research through social media as a finance content creator. Gavin aspires to break into the Private Equity industry and eventually manage his own fund. Outside of AZSIC, Gavin enjoys competitive grappling, playing the drums, lifting weights, and running.</p>
+  </div>
+</div>
 
-  <!-- ============================================================
-       TEAM GRID
-       ============================================================ -->
-  <section class="section section--gray" id="team-members">
-    <div class="container">
-      <div class="team-grid">
+<div class="sheet" id="bio-daniel" popover role="dialog" aria-modal="true" aria-labelledby="bio-daniel-h">
+  <button class="sheet__close" type="button" popovertarget="bio-daniel" popovertargetaction="hide" aria-label="Close">&times;</button>
+  <div class="sheet__photo"><img src="assets/daniel.jpg" alt="" loading="lazy" style="object-position: 50% 25%"></div>
+  <div class="sheet__body">
+    <p class="eyebrow">Vice President</p>
+    <h2 id="bio-daniel-h">Daniel Hanna</h2>
+    <p>Daniel Hanna is the Vice President of the Arizona Student Investment Council. Having joined in 2024, Daniel has played a vital role in club meetings and competitions. He has competed in the YIS Global Stock Pitch, Wharton Global Youth Investment, and Blue Ocean competitions, and manages a personal investment portfolio. Outside of AZSIC, Daniel is active in DECA with a strong passion for entrepreneurship. Daniel aspires to build a career in investment banking.</p>
+  </div>
+</div>
 
-        <!-- Member 1 -->
-        <div class="team-card" data-reveal
-          data-member-name="Gavin Lemon"
-          data-member-role="President &amp; Founder"
-          data-member-photo="assets/member1.jpg"
-          data-member-bio="Gavin Lemon is the president and founder of the Arizona Student Investment Council, having founded the organization in 2024. Under the mentorship of finance professionals from Rock Martin Private Wealth Management and Edward Jones, Gavin has organized and led AZSIC events including the Willow Canyon Wildcat Tank Competition, drawing over 150 attendees backed by corporate sponsors, and is the author of the organization's investment framework, Thesis-Based Investing. He has previously competed in the YIS Global Stock Pitch, Wharton GYI, and Blue Ocean competitions, having built detailed equity research reports, valuation models, and pitch decks researching companies such as UnitedHealth Group in the process. Gavin manages a personal investment portfolio and shares his market insight and equity research through social media as a finance content creator. Gavin aspires to break into the Private Equity industry and eventually manage his own fund. Outside of AZSIC, Gavin enjoys competitive grappling, playing the drums, lifting weights, and running.">
-          <div class="team-photo-wrap">
-            <img src="assets/member1.jpg" alt="Gavin Lemon" />
-          </div>
-          <div class="team-card-info">
-            <div class="team-card-name">Gavin Lemon</div>
-            <div class="team-card-role">President &amp; Founder</div>
-          </div>
-          <button class="team-learn-more">Learn more <span class="arr">→</span></button>
-        </div>
+<div class="sheet" id="bio-kenneth" popover role="dialog" aria-modal="true" aria-labelledby="bio-kenneth-h">
+  <button class="sheet__close" type="button" popovertarget="bio-kenneth" popovertargetaction="hide" aria-label="Close">&times;</button>
+  <div class="sheet__photo"><img src="assets/kenneth.jpg" alt="" loading="lazy" style="object-position: 50% 30%"></div>
+  <div class="sheet__body">
+    <p class="eyebrow">Treasurer</p>
+    <h2 id="bio-kenneth-h">Kenneth Acoba</h2>
+    <p>Kenneth Acoba is the Treasurer of the Arizona Student Investment Council, having joined in 2025. His technical proficiency in coding and mathematics has helped the club in budgeting and keeping track of corporate sponsorships/donations. Outside of AZSIC, Kenneth enjoys video games, chess, sudoku, and the clarinet. Kenneth aspires to become an engineer.</p>
+  </div>
+</div>
 
-        <!-- Member 2 -->
-        <div class="team-card" data-reveal style="transition-delay:0.08s;"
-          data-member-name="Daniel Hanna"
-          data-member-role="Vice President"
-          data-member-photo="assets/daniel.jpg"
-          data-member-bio="Daniel Hanna is the Vice President of the Arizona Student Investment Council. Having joined in 2024, Daniel has played a vital role in club meetings and competitions. He has competed in the YIS Global Stock Pitch, Wharton Global Youth Investment, and Blue Ocean competitions, and manages a personal investment portfolio. Outside of AZSIC, Daniel is active in DECA with a strong passion for entrepreneurship. Daniel aspires to build a career in investment banking.">
-          <div class="team-photo-wrap">
-            <img src="assets/daniel.jpg" alt="Daniel Hanna" class="team-photo">
-          </div>
-          <div class="team-card-info">
-            <div class="team-card-name">Daniel Hanna</div>
-            <div class="team-card-role">Vice President</div>
-          </div>
-          <button class="team-learn-more">Learn more <span class="arr">→</span></button>
-        </div>
+<div class="sheet" id="bio-shriyans" popover role="dialog" aria-modal="true" aria-labelledby="bio-shriyans-h">
+  <button class="sheet__close" type="button" popovertarget="bio-shriyans" popovertargetaction="hide" aria-label="Close">&times;</button>
+  <div class="sheet__photo"><img src="assets/shriyans.jpg" alt="" loading="lazy" style="object-position: 50% 30%"></div>
+  <div class="sheet__body">
+    <p class="eyebrow">Secretary</p>
+    <h2 id="bio-shriyans-h">Shriyans Kasani</h2>
+    <p>Shriyans Kasani is the Secretary of the Arizona Student Investment Council. Having joined in late 2025, Shriyans manages club registration, meeting minutes, and fundraising documentation, and keeps track of meeting topics and events. Outside of AZSIC, Shriyans is passionate about scripting and reading, and aspires to become a cyber security analyst.</p>
+  </div>
+</div>
 
-        <!-- Member 3 -->
-        <div class="team-card" data-reveal style="transition-delay:0.16s;"
-          data-member-name="Kenneth Acoba"
-          data-member-role="Treasurer"
-          data-member-photo="assets/kenneth.jpg"
-          data-member-bio="Kenneth Acoba is the Treasurer of the Arizona Student Investment Council, having joined in 2025. His technical proficiency in coding and mathematics has helped the club in budgeting and keeping track of corporate sponsorships/donations. Outside of AZSIC, Kenneth enjoys video games, chess, sudoku, and the clarinet. Kenneth aspires to become an engineer.">
-          <div class="team-photo-wrap">
-            <img src="assets/kenneth.jpg" alt="Kenneth Acoba" />
-          </div>
-          <div class="team-card-info">
-            <div class="team-card-name">Kenneth Acoba</div>
-            <div class="team-card-role">Treasurer</div>
-          </div>
-          <button class="team-learn-more">Learn more <span class="arr">→</span></button>
-        </div>
+<div class="sheet" id="bio-saliha" popover role="dialog" aria-modal="true" aria-labelledby="bio-saliha-h">
+  <button class="sheet__close" type="button" popovertarget="bio-saliha" popovertargetaction="hide" aria-label="Close">&times;</button>
+  <div class="sheet__photo"><img src="assets/saliha.jpg" alt="" loading="lazy" style="object-position: 65% 22%"></div>
+  <div class="sheet__body">
+    <p class="eyebrow">Social Media Manager</p>
+    <h2 id="bio-saliha-h">Saliha Brown</h2>
+    <p>Bio coming soon.</p>
+  </div>
+</div>
 
-        <!-- Members 4 & 5 — centered last row -->
-        <div class="team-grid-last-row">
-
-          <div class="team-card" data-reveal style="transition-delay:0.24s;"
-            data-member-name="Shriyans Kasani"
-            data-member-role="Secretary"
-            data-member-photo="assets/shriyans.jpg"
-            data-member-bio="Shriyans Kasani is the Secretary of the Arizona Student Investment Council. Having joined in late 2025, Shriyans manages club registration, meeting minutes, and fundraising documentation, and keeps track of meeting topics and events. Outside of AZSIC, Shriyans is passionate about scripting and reading, and aspires to become a cyber security analyst.">
-            <div class="team-photo-wrap">
-              <img src="assets/shriyans.jpg" alt="Shriyans Kasani" />
-            </div>
-            <div class="team-card-info">
-              <div class="team-card-name">Shriyans Kasani</div>
-              <div class="team-card-role">Secretary</div>
-            </div>
-            <button class="team-learn-more">Learn more <span class="arr">→</span></button>
-          </div>
-
-          <div class="team-card" data-reveal style="transition-delay:0.32s;"
-            data-member-name="Saliha Brown"
-            data-member-role="Social Media Manager"
-            data-member-photo="assets/saliha.jpg"
-            data-member-bio="Bio coming soon.">
-            <div class="team-photo-wrap">
-              <img src="assets/saliha.jpg" alt="Saliha Brown" class="team-photo" style="object-position: 65% 22%; transform: scale(1.4); transform-origin: 65% 22%;">
-            </div>
-            <div class="team-card-info">
-              <div class="team-card-name">Saliha Brown</div>
-              <div class="team-card-role">Social Media Manager</div>
-            </div>
-            <button class="team-learn-more">Learn more <span class="arr">→</span></button>
-          </div>
-
-        </div>
-
-      </div>
+<footer class="footer footer--dark ground-inverse site-foot">
+  <div class="wrap">
+    <div class="grid site-foot__top">
+      <div class="span-6"><a class="logo logo--reversed" href="index.html" aria-label="AZSIC home"><span class="logo-mark">AZSIC</span><span class="logo-rule" aria-hidden="true"></span><span class="logo-sub"><span>Arizona Student</span><span>Investment Council</span></span></a></div>
+      <p class="span-6 start-7 site-foot__line">Est. 2024 &nbsp;·&nbsp; Willow Canyon High School &nbsp;·&nbsp; Surprise, AZ</p>
     </div>
-  </section>
-
-
-  <!-- ============================================================
-       MEMBER MODAL
-       ============================================================ -->
-  <div class="member-overlay" id="member-overlay" aria-hidden="true">
-    <div class="member-modal" role="dialog" aria-modal="true">
-      <button class="member-modal-close" id="member-modal-close" aria-label="Close">&times;</button>
-      <div class="member-modal-photo-wrap" id="modal-photo-wrap">
-        <img id="modal-photo" src="" alt="" />
-        <div class="member-modal-photo-placeholder" id="modal-photo-placeholder"></div>
-      </div>
-      <div class="member-modal-body">
-        <div class="eyebrow gold"><span class="tick"></span><span id="modal-role"></span></div>
-        <h2 class="member-modal-name" id="modal-name"></h2>
-        <p class="body-copy member-modal-bio" id="modal-bio"></p>
-      </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="about.html">About</a><a href="team.html">Team</a><a href="contributors.html">Contributors</a><a href="wildcat-tank.html">Wildcat Tank</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="footer__legal">
+      <span>&copy; 2026 AZSIC</span>
+      <span class="footer__note">Arizona Student Investment Council is a student finance-education program. All views are personal and educational, not investment advice.</span>
     </div>
   </div>
+</footer>
 
-
-  <!-- ============================================================
-       FOOTER
-       ============================================================ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-bar">
-        <a href="index.html" class="logo logo--reversed" aria-label="AZSIC home">
-          <span class="logo-mark">AZSIC</span>
-          <span class="logo-rule" aria-hidden="true"></span>
-          <span class="logo-sub">
-            <span>Arizona Student</span>
-            <span>Investment Council</span>
-          </span>
-        </a>
-        <div class="footer-center">
-          Est. 2024 &nbsp;·&nbsp; Willow Canyon High School &nbsp;·&nbsp; Surprise, AZ
-        </div>
-        <div class="footer-right">
-          &copy; 2026 AZSIC
-        </div>
-      </div>
-      <p class="footer-legal">
-        Arizona Student Investment Council is a student finance-education program.
-        All views are personal and educational, not investment advice.
-      </p>
-    </div>
-  </footer>
-
-
-  <script src="site.js"></script>
+<script type="module" src="assets/system.js?v=27"></script>
+<script type="module" src="assets/motion/motion.js?v=27"></script>
+<script type="module" src="assets/interact.js?v=28"></script>
+<script type="module" src="assets/flair.js?v=28"></script>
 </body>
 </html>
