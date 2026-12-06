@@ -61,7 +61,7 @@
 
 /* ---------------------------------------------------------------- split frame filling its column */
 .split-photo { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); height: 100%; min-height: 360px; }
-.split-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.split-photo > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
 @media (max-width: 1023px) { .split-photo { height: auto; min-height: 0; aspect-ratio: 4 / 3; margin-top: var(--s-6); } }
 
 /* ---------------------------------------------------------------- a pair of photographs, tops level */
@@ -555,10 +555,10 @@ h1, h2 { text-wrap: balance; }
    their own column, the 3:2 photograph beside them (a desktop) or above them (a phone), nothing over it,
    and the market line riding the photograph's lower part */
 .hero--film[data-fx="market"] .hero__media { display: grid; background: var(--p-inv-bg); align-content: center; }
-.hero--film[data-fx="market"] .hero__media > img {
+.hero--film[data-fx="market"] .hero__media > :is(img, video) {
   position: relative; inset: auto; grid-area: photo; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
   border-radius: var(--r-md); align-self: center; }
-html.ix .hero--film[data-fx="market"] .hero__media > img { scale: none; animation: none; translate: none; }
+html.ix .hero--film[data-fx="market"] .hero__media > :is(img, video) { scale: none; animation: none; translate: none; }
 .hero--film[data-fx="market"] .hero__over { grid-area: words; padding: 0; }
 .hero--film[data-fx="market"] .hero__over > :first-child { max-width: none; padding: 0; background: none; }
 .hero--film[data-fx="market"] .fx-market { grid-area: photo; inset: auto; width: 100%; height: auto; aspect-ratio: 5 / 2; align-self: center; translate: 0 30%;
@@ -575,7 +575,7 @@ html.ix .hero--film[data-fx="market"] .hero__media > img { scale: none; animatio
   .hero--film[data-fx="market"] .hero__over > :first-child { padding: var(--s-4) var(--s-3) var(--s-3); }
   .hero--film[data-fx="market"] .fx-market { top: auto; bottom: auto; }
 }
-html.fx main > .hero--film[data-fx="market"] .hero__media > img { transform: none; }
+html.fx main > .hero--film[data-fx="market"] .hero__media > :is(img, video) { transform: none; }
 @media (min-width: 1280px) { .hero--film[data-fx="market"] .hero__media { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } }
 
 /* Contact hero: the meeting photograph had been a tight square cut of the classroom, in a tall frame and
@@ -619,3 +619,13 @@ html.fx main > .hero--split[data-fx="volume"] .hero__media > img { transform: no
 /* v34 spacing: on a phone the kit's 96px over each section and 48px under it left about 144px of empty
    ground between one section's last line and the next heading, more than a third of a phone's width */
 @media (max-width: 639px) { :root { --padt: 80px; } }
+
+/* v36 video: the About curriculum column holds one tall film of members at work instead of two stacked
+   photographs (both still show elsewhere: curriculum.jpg on Home, mentorship.jpg as the Team hero) */
+.photo-stack:has(> .split-photo:only-child) { grid-template-rows: minmax(0, 1fr); }
+@media (max-width: 1023px) {
+  html main section .photo-stack > .split-photo:only-child { aspect-ratio: 1; }
+}
+/* the films carry no sound and no controls: they are pictures that move, and with reduced motion they
+   stay on their poster frame */
+.split-photo > video, .hero__media > video { background: var(--p-inv-bg); }

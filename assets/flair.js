@@ -523,14 +523,14 @@ function bars() {
   const sel = '.split-photo, .frame--photo, .portrait, .pair-photo, .officer .tile__media, .advisor .portrait';
   const hosts = [...new Set(document.querySelectorAll(sel))].filter(el =>
     !el.closest('.hero, [data-moment], .sheet, [popover]') && !el.matches('[data-moment]') &&
-    el.getClientRects().length && el.querySelector('img') && !onScreen(el));
+    el.getClientRects().length && el.querySelector('img, video') && !onScreen(el));
   for (const host of hosts) {
     if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
     const w = host.getBoundingClientRect().width;
     const n = clamp(Math.round(w / 52), 5, 16);
     const b = document.createElement('div');
     b.className = 'fx-bars'; b.setAttribute('aria-hidden', 'true');
-    const rand = rng(hash(host.querySelector('img').getAttribute('src') || ''));
+    const rand = rng(hash(host.querySelector('img, video').getAttribute('src') || ''));
     let h = 0.5;
     for (let i = 0; i < n; i++) {
       h = clamp(h + (rand() - 0.42) * 0.36, 0.16, 0.92);   // the bars climb, like a chart
@@ -639,9 +639,32 @@ function heroPan() {
   });
 }
 
+
+/* ---------------------------------------------------------------- films: muted, looping clips play while
+   on screen and rest off it; with reduced motion (or motion off) they hold on their poster frame */
+function films() {
+  const vids = [...document.querySelectorAll('main video')];
+  if (!vids.length) return;
+  if (!live) {
+    vids.forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (v.preload === 'none') v.preload = 'auto';
+        const p = v.play(); if (p && p.catch) p.catch(() => {});
+      } else v.pause();
+    }
+  }, { threshold: 0.2 });
+  vids.forEach(v => { v.muted = true; io.observe(v); });
+}
+
 /* ---------------------------------------------------------------- start (last, so every helper above is defined) */
 const safe = (name, fn) => { try { fn(); } catch (e) { console.warn(`flair.js: ${name}`, e); } };
 
+safe('films', films);
 if (!off) safe('hero', () => heroFx(live));
 if (live) {
   html.classList.add('fx');
