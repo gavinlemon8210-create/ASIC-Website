@@ -441,3 +441,33 @@
   .comp.card { padding: var(--s-4) var(--s-5); gap: var(--s-2); }
   .comp .facts > div { padding-block: 2px; }
 }
+
+/* v28: the qualifier on a short laptop screen (a 1080p display at 150%, about 1210x675): it grows with
+   its four cards instead of being two screens tall with the cards stretched to fill them */
+@media (min-width: 1024px) and (max-height: 820px) {
+  #qualifier { --h: 1; height: auto; min-height: 100vh; min-height: 100svh; }
+  #qualifier > .wrap { height: auto; }
+  #qualifier .steps.fill { flex: none; align-items: stretch; }
+  #qualifier .steps.fill .step h3 { padding-top: var(--s-6); }
+}
+
+/* v28: the finals photograph whole, at its own 16:9 shape, beside the list (kept in view while reading on a desktop) */
+.split-photo--whole { height: auto; min-height: 0; aspect-ratio: 1800 / 1013; align-self: start; }
+.split-photo--whole > img { object-fit: cover; object-position: 50% 50%; }
+@media (min-width: 1024px) { .split-photo--whole { position: sticky; top: calc(var(--nav, 72px) + var(--s-6)); } }
+@media (max-width: 1023px) { .split-photo--whole { aspect-ratio: 1800 / 1013; } }
+
+/* v28: Wildcat Tank cards are as tall as their words (equal within a row), never stretched to the
+   screen's leftover height: the qualifier steps, the two judging rounds and the curveball questions */
+.steps.fill, .judge-row.fill, #curveballs .questions.fill { flex: none; }
+#judging > .wrap > .group, #judging-finals .group, #curveballs > .wrap > .group { flex: none; }
+@media (min-width: 1024px) {
+  .steps.fill .step h3 { padding-top: var(--s-6); }
+}
+/* short laptop screens: these sections grow with what they hold (one screen at least) instead of two fixed screens */
+@media (min-width: 1024px) and (max-height: 820px) {
+  :is(#finals, #judging, #judging-finals, #curveballs) { --h: 1; height: auto; min-height: 100vh; min-height: 100svh; }
+  main > section:is(#finals, #judging, #judging-finals, #curveballs) > .wrap,
+  main > section:is(#finals, #judging, #judging-finals, #curveballs) > .wrap > .group { height: auto; flex: none; }
+  main > section:is(#finals, #judging, #judging-finals, #curveballs) .group > .fill.fill { flex: none; }
+}

@@ -51,7 +51,7 @@ html.ix .ix-words.rv:not(.rv-in) .ix-wi { translate: 0 112%; }
 
 /* ---------------------------------------------------------------- photographs drift as the page scrolls */
 @supports (animation-timeline: view()) {
-  html.ix :is(.split-photo, .frame--photo, .photo-stack .split-photo):not([data-moment]) > img,
+  html.ix :is(.split-photo, .frame--photo, .photo-stack .split-photo):not([data-moment], .split-photo--whole) > img,
   html.ix .portrait:not([data-moment]) img {
     scale: 1.12; animation: ix-drift linear both; animation-timeline: view(); animation-range: cover;
     transition: scale 1s var(--ix-ease);
@@ -64,7 +64,7 @@ html.ix .ix-words.rv:not(.rv-in) .ix-wi { translate: 0 112%; }
 @keyframes ix-lift { from { translate: 0 0; } to { translate: 0 4%; } }
 
 @media (hover: hover) and (pointer: fine) {
-  html.ix .split-photo:not([data-moment]):hover > img { scale: 1.16; }
+  html.ix .split-photo:not([data-moment], .split-photo--whole):hover > img { scale: 1.16; }
 
   /* the officer cards: the portrait leans in */
   .officer .tile__media img { transition: scale .8s var(--ix-ease); }
