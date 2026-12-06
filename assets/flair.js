@@ -43,11 +43,11 @@ function onView(els, fn, opts = { threshold: 0.3 }) {
 const onScreen = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
 
 /* ---------------------------------------------------------------- the hero's chart: one kind a page
-   <section class="hero" data-fx="market|candles|donut|network|volume">; market when unset */
+   <section class="hero" data-fx="market|candles|donut|network|volume|shark">; market when unset */
 function heroFx(animate) {
   const hero = document.querySelector('main > .hero');
   if (!hero) return;
-  const kinds = { market: marketLine, candles, donut, network, volume };
+  const kinds = { market: marketLine, candles, donut, network, volume, shark };
   (kinds[hero.dataset.fx] || marketLine)(animate);
 }
 
@@ -73,8 +73,10 @@ function heroLayer(cls) {
     const bg = hero.querySelector(':scope > .hero__bg');
     const fit = () => {
       if (!bg) return;
-      const h = hero.getBoundingClientRect(), b = bg.getBoundingClientRect();
-      Object.assign(frame.style, { top: `${b.top - h.top}px`, left: `${b.left - h.left}px`, width: `${b.width}px`, height: `${b.height}px` });
+      // the photograph's layout box (offsets ignore its zoom and drift transforms), within the hero
+      let top = bg.offsetTop, left = bg.offsetLeft;
+      for (let p = bg.offsetParent; p && p !== hero && hero.contains(p); p = p.offsetParent) { top += p.offsetTop; left += p.offsetLeft; }
+      Object.assign(frame.style, { top: `${top}px`, left: `${left}px`, width: `${bg.offsetWidth}px`, height: `${bg.offsetHeight}px` });
     };
     fit();
     new ResizeObserver(fit).observe(hero);
@@ -290,7 +292,91 @@ function volume(animate) {
   });
 }
 
-/* ---------------------------------------------------------------- the market line (Home, Wildcat Tank) */
+/* ---------------------------------------------------------------- the tank (Wildcat Tank): a fin cuts across
+   the water at the photograph's foot, ripples and bubbles in its wake; on a mouse it chases the pointer */
+function shark(animate) {
+  const L = heroLayer('fx-shark');
+  if (!L) return;
+  const { hero, wrap, narrow } = L;
+  const wave = (amp, len, phase) => {             // 2000 wide, so sliding it 1000 to the left loops seamlessly
+    let d = 'M0 200L0 50';
+    for (let x = 0; x <= 2000; x += 10) d += `L${x} ${(50 + Math.sin((x / len) * Math.PI * 2 + phase) * amp).toFixed(1)}`;
+    return `${d}L2000 200Z`;
+  };
+  const crest = (amp, len, phase) => wave(amp, len, phase).replace(/^M0 200L0 50/, 'M0 50').replace(/L2000 200Z$/, '');
+  wrap.innerHTML = `
+    <div class="fx-shark__water">
+      <svg class="fx-shark__back" viewBox="0 0 1000 200" preserveAspectRatio="none"><g class="fx-shark__wave"><path d="${wave(10, 250, 0)}"/></g></svg>
+      <div class="fx-shark__fin"><svg viewBox="0 0 100 100"><path d="M4 100C30 62 34 30 22 0C52 22 82 58 100 100Z"/></svg></div>
+      <svg class="fx-shark__front" viewBox="0 0 1000 200" preserveAspectRatio="none"><g class="fx-shark__wave fx-shark__wave--front">
+        <path d="${wave(7, 200, 1.4)}"/><path class="fx-shark__crest" d="${crest(7, 200, 1.4)}" vector-effect="non-scaling-stroke"/></g></svg>
+    </div>
+    <div class="fx-shark__fizz"></div>`;
+  const water = wrap.querySelector('.fx-shark__water');
+  const fin = wrap.querySelector('.fx-shark__fin');
+  const fizz = wrap.querySelector('.fx-shark__fizz');
+  const rest = narrow ? 0.66 : 0.74;
+
+  const surfaceY = () => {                          // the waterline, in the layer's pixels
+    const w = wrap.getBoundingClientRect(), r = water.getBoundingClientRect();
+    return r.top - w.top + r.height * 0.25;
+  };
+  let live = 0;
+  const bubble = (x, y, size) => {                  // x, y in the layer's pixels
+    if (live > 34) return;
+    live++;
+    const b = document.createElement('i');
+    b.className = 'fx-bubble';
+    const s = size ?? 5 + Math.random() * 13;
+    b.style.cssText = `left:${x}px;top:${y}px;--s:${s.toFixed(1)}px;--w:${((Math.random() - 0.5) * 26).toFixed(1)}px;` +
+      `--rise:${(90 + Math.random() * 170).toFixed(0)}px;--t:${(2.1 + Math.random() * 1.6).toFixed(2)}s`;
+    b.addEventListener('animationend', () => { b.remove(); live--; }, { once: true });
+    fizz.append(b);
+  };
+  const ripple = x => {
+    const r = document.createElement('i');
+    r.className = 'fx-ripple';
+    r.style.cssText = `left:${x}px;top:${surfaceY()}px`;
+    r.addEventListener('animationend', () => r.remove(), { once: true });
+    fizz.append(r);
+  };
+  const finX = () => { const f = fin.getBoundingClientRect(), w = wrap.getBoundingClientRect(); return f.left - w.left + f.width * 0.5; };
+
+  if (!animate) { fin.style.left = `${rest * 100}%`; wrap.classList.add('is-done'); return; }
+
+  // the swim in: from off the left edge to its resting place, a wake of ripples and bubbles
+  fin.style.left = '-12%';
+  wrap.classList.add('is-wait');
+  setTimeout(() => {
+    wrap.classList.replace('is-wait', 'is-live');
+    fin.style.left = `${rest * 100}%`;
+    const t0 = performance.now();
+    const wake = setInterval(() => {
+      const x = finX(), y = surfaceY();
+      if (x > 0) { ripple(x - 10); bubble(x - 16 + Math.random() * 10, y + 4); }
+      if (performance.now() - t0 > 3300) {
+        clearInterval(wake);
+        for (let k = 0; k < 9; k++) setTimeout(() => bubble(x - 50 + Math.random() * 100, y + 6), k * 70);   // a burst where it stops
+      }
+    }, 170);
+    setTimeout(() => wrap.classList.replace('is-live', 'is-done'), 3600);
+  }, 450);
+
+  // a mouse: bubbles rise from the pointer, the fin follows along the waterline
+  let last = 0, lastX = null, ripT = 0;
+  readPointer(hero, wrap, (x, y, r) => {
+    if (x == null || !wrap.classList.contains('is-done')) return;
+    const now = performance.now();
+    if (now - last > 95 && y < r.height) { last = now; bubble(x + (Math.random() - 0.5) * 12, y, 4 + Math.random() * 9); }
+    const target = clamp(x / r.width, 0.04, 0.94);
+    if (lastX != null && Math.abs(target - lastX) > 0.002) fin.classList.toggle('is-left', target < lastX);
+    lastX = target;
+    fin.style.left = `${target * 100}%`;
+    if (now - ripT > 260) { ripT = now; ripple(finX()); }
+  });
+}
+
+/* ---------------------------------------------------------------- the market line (Home) */
 function marketLine(animate) {
   const hero = document.querySelector('main > .hero');
   if (!hero) return;
@@ -309,11 +395,11 @@ function marketLine(animate) {
     y += (rand() - 0.5) * 0.12 + (trend - y) * 0.2;
     if (rand() < 0.06) y += (rand() - 0.5) * 0.18;     // the odd sharp move
     y = clamp(y, 0.1, 0.94);
-    pts.push([t * W * 0.965, y * H]);                  // ends short of the edge: the dot stays whole
+    pts.push([t * W, y * H]);                          // edge to edge across the photograph
   }
   pts[N][1] = Math.min(pts[N][1], 0.24 * H);           // it closes near its high
   const line = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('');
-  const area = `${line}L${pts[N][0]} ${H}L0 ${H}Z`;
+  const area = `${line}L${W} ${H}L0 ${H}Z`;
   const ns = 'http://www.w3.org/2000/svg';
 
   const { wrap } = heroLayer('fx-market');
@@ -339,9 +425,12 @@ function marketLine(animate) {
     const a = pts[i], b = pts[Math.min(N, i + 1)];
     return (a[1] + (b[1] - a[1]) * k) / H;
   };
-  const place = (el, x) => { el.style.left = `${x * 96.5}%`; el.style.top = `${yAt(x) * 100}%`; };
+  const place = (el, x) => { el.style.left = `${x * 100}%`; el.style.top = `${yAt(x) * 100}%`; };
+  // the line runs to the edge; the dot stops just inside it so it stays whole
+  const inset = () => 10 / Math.max(1, wrap.getBoundingClientRect().width);
+  const placeDot = x => place(dot, clamp(x, inset(), 1 - inset()));
 
-  if (!animate) { place(dot, 1); wrap.classList.add('is-drawn'); return; }
+  if (!animate) { placeDot(1); wrap.classList.add('is-drawn'); return; }
 
   // plot left to right once, the dot riding the head
   const start = () => {
@@ -349,14 +438,14 @@ function marketLine(animate) {
     wrap.classList.add('is-drawing');
     const tick = now => {
       const p = inOutCubic(Math.min(1, (now - t0) / dur));
-      plot.style.clipPath = `inset(-10% ${100 - p * 96.5}% -10% 0)`;
-      place(dot, p);
+      plot.style.clipPath = `inset(-10% ${(1 - p) * 100}% -10% 0)`;
+      placeDot(p);
       if (p < 1) requestAnimationFrame(tick);
       else { plot.style.clipPath = ''; wrap.classList.remove('is-drawing'); wrap.classList.add('is-drawn'); }
     };
     requestAnimationFrame(tick);
   };
-  place(dot, 0);
+  placeDot(0);
   plot.style.clipPath = 'inset(-10% 100% -10% 0)';
   setTimeout(start, 450);
 
@@ -366,15 +455,15 @@ function marketLine(animate) {
   hero.addEventListener('pointermove', e => {
     if (!wrap.classList.contains('is-drawn')) return;
     const r = wrap.getBoundingClientRect();
-    px = (e.clientX - r.left) / (r.width * 0.965);
+    px = (e.clientX - r.left) / r.width;
     if (!raf) raf = requestAnimationFrame(() => {
       raf = 0;
       const inside = px >= 0 && px <= 1;
       wrap.classList.toggle('is-reading', inside);
-      if (inside) { place(cross, px); place(dot, px); }
+      if (inside) { place(cross, px); placeDot(px); }
     });
   });
-  hero.addEventListener('pointerleave', () => { wrap.classList.remove('is-reading'); place(dot, 1); });
+  hero.addEventListener('pointerleave', () => { wrap.classList.remove('is-reading'); placeDot(1); });
 }
 
 /* ---------------------------------------------------------------- ticker board */
