@@ -10,7 +10,7 @@
   --p-accent: #A8841F; --p-accent-ink: #0C1A34; --p-action: #A8841F; --p-action-ink: #0C1A34;
   --p-inv-bg: #0C1A34; --p-inv-surface: #1D2A42; --p-inv-ink: #FFFFFF; --p-inv-muted: #A3A8B2;
   --p-inv-accent: #C39A29; --p-inv-accent-ink: #0C1A34; --p-inv-action: #C39A29; --p-inv-action-ink: #0C1A34;
-  --font-display: "Red Hat Display", system-ui, sans-serif;
+  --font-display: "Newsreader", Georgia, serif;
   --font-text: "Red Hat Text", system-ui, sans-serif;
   --display-weight: 400;
   --display-tracking: -0.025em;
@@ -485,3 +485,25 @@
 @media (max-width: 1023px) {
   main > section#team-members > .wrap > .people.fill { flex: none; align-content: start; }
 }
+
+/* ================================================================ type pass (v30)
+   Headlines in Newsreader, an editorial serif with optical sizes: the DM Serif line of the logo,
+   and the financial press the club reads. Running text stays in Red Hat Text. */
+:root { --display-weight: 400; --display-tracking: -0.012em; --display-tracking-xl: -0.02em; }
+h1, h2, h3, .statement, .t-stat, .site-foot__line, .judge__pts, .score-head span, .step__n {
+  font-optical-sizing: auto; font-variant-numeric: lining-nums tabular-nums; }
+h1, h2 { text-wrap: balance; }
+.hero--split h1 { font-size: clamp(40px, 3.048vw + 28.11px, 72px); }   /* Newsreader sets narrower than Red Hat Display */
+/* the founder's words: a pull quote in the italic, its opening mark hung in the margin */
+.statement { font-style: italic; font-weight: 360; line-height: 1.12; letter-spacing: -0.015em; text-indent: -0.4em; max-width: 22ch; }
+.statement-by { gap: var(--s-4); }
+.statement-by img { width: 48px; height: 48px; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--gold); }
+.statement-by .person__name { font: 500 var(--t-body)/1.4 var(--font-text); letter-spacing: .01em; }
+/* the quote sits in the middle of its screen, level with the portrait, not hung from the top */
+#quote > .wrap { justify-content: center; }
+#quote .quote { align-self: center; }
+/* competitions: the heading takes the empty sixth column, so "Where members put their" holds one line */
+@media (min-width: 1024px) { .comp-intro > .section-head.span-5 { grid-column: 1 / span 6; } }
+/* judging: the count-up wraps each card's number in a span; it keeps the card's large figure, only "pts" is small */
+.judge__pts .ix-num { font: inherit; color: inherit; }
+.judge .judge__pts { display: flex; align-items: baseline; gap: 6px; font-size: var(--t-h2); }
