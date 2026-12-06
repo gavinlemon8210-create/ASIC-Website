@@ -49,7 +49,7 @@ html.fx .fx-market.is-drawn:not(.is-reading) .fx-market__dot::after { animation:
   background: rgb(255 255 255 / .28); }
 .fx-market { overflow: hidden; }
 .fx-market.is-reading .fx-market__cross { opacity: 1; }
-.fx-market.is-reading .fx-market__dot { transition: top .12s linear; }
+/* no transition on the dot: flair.js eases it along the line itself, so its height can never lag its place */
 
 /* ---------------------------------------------------------------- the other hero charts (flair.js heroFx) */
 .fx-layer { position: absolute; z-index: 1; pointer-events: none; }

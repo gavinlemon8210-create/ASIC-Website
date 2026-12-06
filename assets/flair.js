@@ -451,19 +451,29 @@ function marketLine(animate) {
 
   // the crosshair: a mouse over the hero reads the line
   if (!fine) return;
-  let raf = 0, px = 0;
+  // The dot eases toward the pointer along x only and its height is always read off the line at that x,
+  // so however fast the pointer moves it glides along the line and never leaves it
+  let raf = 0, last = 0, target = 1, cur = 1;
+  const step = now => {
+    const dt = last ? Math.min(64, now - last) : 16;
+    last = now;
+    cur += (target - cur) * (1 - Math.exp(-dt / 45));
+    if (Math.abs(target - cur) < 0.0005) cur = target;
+    place(cross, cur);
+    placeDot(cur);
+    if (cur !== target) raf = requestAnimationFrame(step);
+    else { raf = 0; last = 0; }
+  };
+  const glide = () => { if (!raf) { last = 0; raf = requestAnimationFrame(step); } };
   hero.addEventListener('pointermove', e => {
     if (!wrap.classList.contains('is-drawn')) return;
     const r = wrap.getBoundingClientRect();
-    px = (e.clientX - r.left) / r.width;
-    if (!raf) raf = requestAnimationFrame(() => {
-      raf = 0;
-      const inside = px >= 0 && px <= 1;
-      wrap.classList.toggle('is-reading', inside);
-      if (inside) { place(cross, px); placeDot(px); }
-    });
+    const px = (e.clientX - r.left) / r.width;
+    const inside = px >= 0 && px <= 1;
+    wrap.classList.toggle('is-reading', inside);
+    if (inside) { target = px; glide(); }
   });
-  hero.addEventListener('pointerleave', () => { wrap.classList.remove('is-reading'); placeDot(1); });
+  hero.addEventListener('pointerleave', () => { wrap.classList.remove('is-reading'); target = 1; glide(); });
 }
 
 /* ---------------------------------------------------------------- ticker board */
