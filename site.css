@@ -507,3 +507,8 @@ h1, h2 { text-wrap: balance; }
 /* judging: the count-up wraps each card's number in a span; it keeps the card's large figure, only "pts" is small */
 .judge__pts .ix-num { font: inherit; color: inherit; }
 .judge .judge__pts { display: flex; align-items: baseline; gap: 6px; font-size: var(--t-h2); }
+/* form fields (contact, registration): a quiet hover, and a gold ring on focus in place of the bare outline */
+.field :is(input, select, textarea) { transition: border-color .2s ease, box-shadow .2s ease; }
+@media (hover: hover) { .field :is(input, select, textarea):hover { border-color: color-mix(in oklab, var(--ink) 34%, transparent); } }
+.field :is(input, select, textarea):focus-visible { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgb(195 154 41 / .24); }
+.field :is(input, select, textarea)[aria-invalid="true"]:focus-visible { border-color: var(--error); box-shadow: 0 0 0 3px color-mix(in oklab, var(--error) 22%, transparent); }

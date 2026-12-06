@@ -407,7 +407,7 @@ function marketLine(animate) {
     <div class="fx-market__plot">
       <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" xmlns="${ns}">
         <defs><linearGradient id="fx-market-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#C39A29" stop-opacity=".34"/><stop offset="1" stop-color="#C39A29" stop-opacity="0"/>
+          <stop offset="0" stop-color="#C39A29" stop-opacity=".2"/><stop offset="1" stop-color="#C39A29" stop-opacity="0"/>
         </linearGradient></defs>
         <path class="fx-market__area" d="${area}" fill="url(#fx-market-fill)"/>
         <path class="fx-market__shadow" d="${line}" vector-effect="non-scaling-stroke"/>
