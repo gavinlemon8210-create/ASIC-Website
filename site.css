@@ -512,3 +512,74 @@ h1, h2 { text-wrap: balance; }
 @media (hover: hover) { .field :is(input, select, textarea):hover { border-color: color-mix(in oklab, var(--ink) 34%, transparent); } }
 .field :is(input, select, textarea):focus-visible { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgb(195 154 41 / .24); }
 .field :is(input, select, textarea)[aria-invalid="true"]:focus-visible { border-color: var(--error); box-shadow: 0 0 0 3px color-mix(in oklab, var(--error) 22%, transparent); }
+
+/* v32 photo crops. What we do (home): the peek photograph keeps a fixed 6:5 frame, held beside the
+   list as it scrolls, instead of stretching to a two-screen column that cut the sides off each picture */
+@media (min-width: 1024px) {
+  main > section#what { height: auto; min-height: 100svh; }
+  #what > .wrap > .grid.fill { flex: none; align-items: start; }
+  #what [data-peek] .frame { position: sticky; top: calc(var(--nav-h, 72px) + var(--s-5)); height: auto; min-height: 0; aspect-ratio: 6 / 5; align-self: start; }
+}
+/* Contributors hero: a tall photograph in a wide film frame showed mostly wall, the three faces under the
+   words. On a desktop the frame turns navy and the photograph takes its right half, fading in at its edge */
+@media (min-width: 1024px) {
+  #contributors-header .hero__media { background: var(--p-inv-bg); }
+  #contributors-header .hero__media > img { left: auto; width: 50%; --ly-pos: 50% 22%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 22%); mask-image: linear-gradient(to right, transparent, #000 22%); }
+  #contributors-header .hero__over > :first-child { max-width: min(600px, 52%); }
+}
+/* Who we are (home): the photograph is tall; the crop keeps the student's face and the hands at the keys */
+#about img[src$="about.jpg"] { object-position: 50% 12%; }
+/* the landscape photographs beside a column of words: on a tall desktop the column ran to ~920px and
+   cut the sides off each wide picture; the frame stops at 640px, level with the words */
+@media (min-width: 1024px) {
+  .grid > .split-photo.span-6:not(:has(img[src$="pros.jpg"], img[src$="about.jpg"])) { max-height: 640px; align-self: center; }
+}
+/* tablets and phones: a photograph beside or under words keeps a 4:3 frame. Set to fill what its column
+   had left, it became a 1570px tower (Wildcat Tank overview) or a 130px strip (What we do, registration) */
+@media (max-width: 1023px) {
+  html main section .split-photo:not(.split-photo--whole),
+  html main section .grid.fill > .split-photo:not(.split-photo--whole),
+  html main section [data-peek] .frame { flex: none; height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+  html main section .photo-stack > .split-photo { aspect-ratio: 4 / 3; }
+  main > section:is(#what, #overview) { height: auto; min-height: 0; }
+  main > section:is(#what, #overview) .grid.fill { flex: none; }
+}
+/* tablets: the sections held to one or two screens whose content ends well short of them (up to 1100px of
+   blank under the judging cards) take their content's height */
+@media (min-width: 640px) and (max-width: 1023px) {
+  main > section:is(#team-members, #partner-firm, #curveballs, #judging, #judging-finals) { height: auto; min-height: 0; }
+  main > section:is(#team-members, #partner-firm, #curveballs, #judging, #judging-finals) .fill { flex: none; }
+}
+/* phones: the same for the sections held to one or two screens (the bios ran 430-580px of blank under them) */
+@media (max-width: 639px) {
+  main > section:is(#quote, #marty, #tyler, #andrew, #message, #curveballs, #judging) { height: auto; min-height: 0; }
+  main > section:is(#quote, #marty, #tyler, #andrew, #message, #curveballs, #judging) .fill { flex: none; }
+}
+
+/* Home hero: the whole photograph, every student in it. The film frame becomes a navy card: the words in
+   their own column, the 3:2 photograph beside them (a desktop) or above them (a phone), nothing over it,
+   and the market line riding the photograph's lower part */
+.hero--film[data-fx="market"] .hero__media { display: grid; background: var(--p-inv-bg); align-content: center; }
+.hero--film[data-fx="market"] .hero__media > img {
+  position: relative; inset: auto; grid-area: photo; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+  border-radius: var(--r-md); align-self: center; }
+html.ix .hero--film[data-fx="market"] .hero__media > img { scale: none; animation: none; translate: none; }
+.hero--film[data-fx="market"] .hero__over { grid-area: words; padding: 0; }
+.hero--film[data-fx="market"] .hero__over > :first-child { max-width: none; padding: 0; background: none; }
+.hero--film[data-fx="market"] .fx-market { grid-area: photo; inset: auto; width: 100%; height: auto; aspect-ratio: 5 / 2; align-self: center; translate: 0 30%;
+  border-radius: 0 0 var(--r-md) var(--r-md); }
+@media (min-width: 1024px) {
+  .hero--film[data-fx="market"] .hero__media { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "words photo";
+    gap: var(--s-7); padding: var(--s-5) var(--s-5) var(--s-5) var(--s-7); }
+  .hero--film[data-fx="market"] .hero__over { align-self: center; }
+  .hero--film[data-fx="market"] h1 { font-size: clamp(36px, 2.4vw + 10px, 60px); }
+}
+@media (max-width: 1023px) {
+  .hero--film[data-fx="market"] .hero__media { grid-template-columns: minmax(0, 1fr); grid-template-areas: "photo" "words";
+    min-height: 0; padding: var(--s-3); gap: var(--s-2); }
+  .hero--film[data-fx="market"] .hero__over > :first-child { padding: var(--s-4) var(--s-3) var(--s-3); }
+  .hero--film[data-fx="market"] .fx-market { top: auto; bottom: auto; }
+}
+html.fx main > .hero--film[data-fx="market"] .hero__media > img { transform: none; }
+@media (min-width: 1280px) { .hero--film[data-fx="market"] .hero__media { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } }
