@@ -219,10 +219,6 @@
 .advisor .portrait { aspect-ratio: 4 / 5; }
 @media (max-width: 639px) { .advisor { --hm: 2; } }
 @media (max-width: 1023px) { .advisor .portrait { max-width: 200px; } }
-/* MidFirst: the logo panel takes the screen's height beside the words */
-@media (min-width: 1024px) {
-  #midfirst .logo-panel { aspect-ratio: auto; height: 100%; }
-}
 /* the qualifier's four steps stand as tall panels under the heading */
 @media (min-width: 1024px) {
   .steps.fill { align-items: stretch; }
@@ -236,13 +232,11 @@
 @media (max-width: 639px) { #judging { --hm: 2; } }
 /* round 3: Andrew's words fit one screen from 1024; tablet portraits larger; overflow fixes */
 @media (min-width: 640px) and (max-width: 1023px) { .advisor .portrait { max-width: 400px; } }
-@media (min-width: 1024px) { #midfirst .grid.fill { align-items: stretch; } #midfirst .grid.fill > * { min-height: 0; } }
 @media (min-width: 1024px) and (max-height: 800px) { #overview .section-head p { display: none; } }
 @media (max-width: 639px) {
   #overview, #qualifier, #founder { --hm: 2; }
   .hero--photo .hero__facts { display: none; }
 }
-#midfirst .logo-panel { background: var(--p-bg); }
 /* the nav at 1024 to 1279: the Contact word gives way to the button (contact sits in every footer) */
 @media (min-width: 1024px) and (max-width: 1279px) { .nav__actions > .nav__link { display: none; } }
 /* a photo hero that also carries a notice keeps a shorter photograph on a phone */
@@ -548,8 +542,8 @@ h1, h2 { text-wrap: balance; }
 /* tablets: the sections held to one or two screens whose content ends well short of them (up to 1100px of
    blank under the judging cards) take their content's height */
 @media (min-width: 640px) and (max-width: 1023px) {
-  main > section:is(#team-members, #partner-firm, #curveballs, #judging, #judging-finals) { height: auto; min-height: 0; }
-  main > section:is(#team-members, #partner-firm, #curveballs, #judging, #judging-finals) .fill { flex: none; }
+  main > section:is(#team-members, #curveballs, #judging, #judging-finals) { height: auto; min-height: 0; }
+  main > section:is(#team-members, #curveballs, #judging, #judging-finals) .fill { flex: none; }
 }
 /* phones: the same for the sections held to one or two screens (the bios ran 430-580px of blank under them) */
 @media (max-width: 639px) {
@@ -600,12 +594,11 @@ html.fx main > .hero--split[data-fx="volume"] .hero__media > img { transform: no
   main > .hero--split[data-fx="volume"] { min-height: 0; height: auto; }
 }
 
-/* v34 spacing: on a laptop the advisor profiles, the MidFirst panel and the direct contacts sat at the top of
+/* v34 spacing: on a laptop the advisor profiles and the direct contacts sat at the top of
    their screen with up to half of it empty underneath. Auto margins centre each block in its screen (and
    fall back to the top, never clipping, when a short window makes the block taller than the screen) */
 @media (min-width: 1024px) {
-  main > section:is(#marty, #tyler, #andrew, #partner-firm, #message) > .wrap > .grid { flex: none; margin-block: auto; }
-  main > section#partner-firm > .wrap > .grid { align-items: center; }
+  main > section:is(#marty, #tyler, #andrew, #message) > .wrap > .grid { flex: none; margin-block: auto; }
 }
 /* v34 spacing: on a short laptop window (1211x674, 1366x768) the registration photo, which keeps at least
    360px, ran 140px past the foot of its section into the next one. The two closing sections now grow with
@@ -626,7 +619,3 @@ html.fx main > .hero--split[data-fx="volume"] .hero__media > img { transform: no
 /* v34 spacing: on a phone the kit's 96px over each section and 48px under it left about 144px of empty
    ground between one section's last line and the next heading, more than a third of a phone's width */
 @media (max-width: 639px) { :root { --padt: 80px; } }
-@media (max-width: 639px) {
-  main > section#partner-firm { height: auto; min-height: 0; }
-  main > section#partner-firm .fill { flex: none; }
-}
