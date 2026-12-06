@@ -51,6 +51,74 @@ html.fx .fx-market.is-drawn:not(.is-reading) .fx-market__dot::after { animation:
 .fx-market.is-reading .fx-market__cross { opacity: 1; }
 .fx-market.is-reading .fx-market__dot { transition: top .12s linear; }
 
+/* ---------------------------------------------------------------- the other hero charts (flair.js heroFx) */
+.fx-layer { position: absolute; z-index: 1; pointer-events: none; }
+.fx-layer svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* candlesticks (Team): a session's candles grow in, left to right; the one under the pointer stays lit */
+.fx-candles { left: 0; right: 0; bottom: 5%; height: 48%; }
+.fx-candles svg { filter: drop-shadow(0 1px 2px rgb(var(--fx-navy) / .55)); }
+.fx-candle line { stroke-width: 1.5px; }
+.fx-candle rect, .fx-candle line { transform-box: fill-box; transition: opacity .3s ease, filter .3s ease; }
+.fx-candle.is-up rect { fill: rgb(var(--fx-gold)); transform-origin: 50% 100%; }
+.fx-candle.is-up line { stroke: rgb(var(--fx-gold)); }
+.fx-candle.is-down rect { fill: rgb(255 255 255 / .92); transform-origin: 50% 0; }
+.fx-candle.is-down line { stroke: rgb(255 255 255 / .92); }
+html.fx .fx-candles.is-wait .fx-candle > * { opacity: 0; }
+html.fx .fx-candles.is-live .fx-candle rect { animation: fx-candle .7s var(--fx-out) calc(var(--i) * 55ms) both; }
+html.fx .fx-candles.is-live .fx-candle line { animation: fx-wick .5s ease calc(var(--i) * 55ms + 140ms) both; }
+@keyframes fx-candle { from { transform: scaleY(0); opacity: 0; } 25% { opacity: 1; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes fx-wick { from { transform: scaleY(.2); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+.fx-candles.is-reading .fx-candle:not(.is-focus) > * { opacity: .32; }
+.fx-candle.is-focus rect { filter: drop-shadow(0 0 6px rgb(var(--fx-gold) / .9)); }
+
+/* the portfolio ring (About): five slices sweep round in turn; the slice the pointer points at thickens */
+.fx-donut { right: 5%; bottom: 6%; width: clamp(140px, 33%, 250px); aspect-ratio: 1; padding: 12px; border-radius: 50%;
+  background: rgb(var(--fx-navy) / .62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 12px 34px rgb(var(--fx-navy) / .35), inset 0 0 0 1px rgb(var(--fx-gold) / .25);
+  transition: opacity .6s ease, scale .9s var(--fx-out); }
+html.fx .fx-donut.is-wait { opacity: 0; scale: .8; }
+.fx-donut__track { fill: none; stroke: rgb(255 255 255 / .1); stroke-width: 12; }
+.fx-donut__seg { fill: none; stroke-width: 12; transition: stroke-dasharray 1.1s var(--fx-out) var(--d, 0ms), stroke-width .35s var(--fx-out); }
+.fx-donut.is-done .fx-donut__seg { transition-delay: 0ms; }
+.fx-donut__seg:nth-child(1) { stroke: #C39A29; }
+.fx-donut__seg:nth-child(2) { stroke: #E3C46A; }
+.fx-donut__seg:nth-child(3) { stroke: #FFFFFF; }
+.fx-donut__seg:nth-child(4) { stroke: #8E6F1B; }
+.fx-donut__seg:nth-child(5) { stroke: #F3E2AE; }
+.fx-donut__seg.is-focus { stroke-width: 18; }
+.fx-donut__core { fill: none; stroke: rgb(var(--fx-gold) / .55); stroke-width: .8; stroke-dasharray: 1.6 2.4; }
+.fx-donut__dot { fill: rgb(var(--fx-gold)); }
+html.fx .fx-donut.is-done .fx-donut__dot { animation: fx-dot-ping 1.8s var(--fx-out) 2; transform-box: fill-box; transform-origin: center; }
+@keyframes fx-dot-ping { 0% { scale: 1; } 30% { scale: 1.8; } 100% { scale: 1; } }
+
+/* the mentor network (Contributors): nodes appear, links draw between them, pulses run along them a while */
+.fx-network { inset: 0; }
+.fx-network svg { filter: drop-shadow(0 1px 2px rgb(var(--fx-navy) / .6)); }
+.fx-net__edge { stroke: rgb(255 255 255 / .6); stroke-width: 1.3; stroke-dasharray: 1; stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s var(--fx-io) var(--d, 0ms), stroke .3s ease, stroke-width .3s ease, opacity .3s ease; }
+html.fx .fx-network.is-wait .fx-net__edge { stroke-dashoffset: 1; }
+.fx-net__node { fill: rgb(var(--fx-gold)); stroke: rgb(var(--fx-navy) / .55); stroke-width: 1.5; transform-box: fill-box; transform-origin: center;
+  transition: scale .55s var(--fx-out) var(--d, 0ms), fill .3s ease; }
+.fx-net__node.is-hub { fill: #fff; stroke: rgb(var(--fx-gold)); stroke-width: 2.5; }
+html.fx .fx-network.is-wait .fx-net__node { scale: 0; }
+.fx-network.is-done :is(.fx-net__edge, .fx-net__node) { transition-delay: 0ms; }
+.fx-network.is-reading .fx-net__edge:not(.is-lit) { opacity: .3; }
+.fx-net__edge.is-lit { stroke: rgb(var(--fx-gold)); stroke-width: 2.2; }
+.fx-net__node.is-focus { scale: 1.7; }
+.fx-net__pulse { fill: #fff; filter: drop-shadow(0 0 4px rgb(var(--fx-gold))); }
+
+/* trading volume (Contact): bars rise along the photograph's foot and swell around the pointer */
+.fx-volume { left: 4%; right: 4%; bottom: 0; height: 32%; display: flex; align-items: flex-end; gap: 3px; }
+.fx-volume::before { content: ""; position: absolute; left: -6%; right: -6%; bottom: 0; height: 140%; z-index: -1;
+  background: linear-gradient(to top, rgb(var(--fx-navy) / .5), transparent); }
+.fx-volume > i { flex: 1 1 0; height: calc(var(--b) * 100%); border-radius: 2px 2px 0 0; transform-origin: 50% 100%;
+  background: linear-gradient(to top, rgb(var(--fx-gold) / .25), rgb(var(--fx-gold) / .95));
+  box-shadow: inset 0 2px 0 rgb(255 240 200 / .9); scale: 1 var(--s, 1); transition: scale .5s var(--fx-out); }
+html.fx .fx-volume.is-wait > i { transform: scaleY(0); }
+html.fx .fx-volume.is-live > i { animation: fx-vol .8s var(--fx-out) calc(var(--i) * 18ms) both; }
+@keyframes fx-vol { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
 /* ---------------------------------------------------------------- the hero photograph drifts with the pointer */
 html.fx main > .hero :is(.hero__media > img, > .hero__bg) {
   transform: translate3d(var(--fx-px, 0px), var(--fx-py, 0px), 0) scale(1.03);
@@ -138,3 +206,6 @@ html.fx .fx-glint-once > .fx-glint::before { animation: fx-glint 1.1s var(--fx-o
   .fx-market__dot::after, .fx-bars, .fx-glint, .fx-grid { animation: none; display: none; }
   html.fx main > .hero :is(.hero__media > img, > .hero__bg) { transform: none; transition: none; }
 }
+
+/* a full-bleed photo hero: the frame cut to the photograph (flair.js heroLayer) */
+.fx-frame { position: absolute; z-index: 1; pointer-events: none; overflow: hidden; }

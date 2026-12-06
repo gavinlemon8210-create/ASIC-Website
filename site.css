@@ -471,3 +471,17 @@
   main > section:is(#finals, #judging, #judging-finals, #curveballs) > .wrap > .group { height: auto; flex: none; }
   main > section:is(#finals, #judging, #judging-finals, #curveballs) .group > .fill.fill { flex: none; }
 }
+
+/* v29: the curriculum (About) on a desktop: as tall as its words, the two photographs sharing that height
+   (no longer stretched to two screens beside a column that ends halfway down) */
+@media (min-width: 1024px) {
+  main > section#curriculum { --h: 1; height: auto; min-height: 0; }
+  main > section#curriculum > .wrap { height: auto; flex: none; }
+  main > section#curriculum > .wrap > .grid.fill { flex: none; align-items: stretch; }
+  main > section#curriculum .photo-stack { height: auto; align-self: stretch; min-height: 520px; }
+}
+/* v29: the officers on a phone and tablet: the portraits take their own height (they had been centred in a
+   collapsed box and spilled up over the hero's words) */
+@media (max-width: 1023px) {
+  main > section#team-members > .wrap > .people.fill { flex: none; align-content: start; }
+}

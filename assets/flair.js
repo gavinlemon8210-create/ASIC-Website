@@ -42,7 +42,255 @@ function onView(els, fn, opts = { threshold: 0.3 }) {
 }
 const onScreen = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
 
-/* ---------------------------------------------------------------- the market line */
+/* ---------------------------------------------------------------- the hero's chart: one kind a page
+   <section class="hero" data-fx="market|candles|donut|network|volume">; market when unset */
+function heroFx(animate) {
+  const hero = document.querySelector('main > .hero');
+  if (!hero) return;
+  const kinds = { market: marketLine, candles, donut, network, volume };
+  (kinds[hero.dataset.fx] || marketLine)(animate);
+}
+
+/* a decorative layer in the hero: over the photograph, under the words */
+function heroLayer(cls) {
+  const hero = document.querySelector('main > .hero');
+  if (!hero) return null;
+  const media = hero.querySelector('.hero__media');
+  const host = media || hero;
+  const before = media ? media.querySelector(':scope > .hero__over') : hero.querySelector(':scope > .wrap');
+  const wrap = document.createElement('div');
+  wrap.className = `fx-layer ${cls}`;
+  wrap.setAttribute('aria-hidden', 'true');
+  if (media) host.insertBefore(wrap, before || null);
+  else {
+    // a full-bleed photo hero: the chart sits in a frame cut to the photograph itself, which on a
+    // phone ends above the words, so the chart never runs under them
+    hero.classList.add('fx-market-host');
+    const frame = document.createElement('div');
+    frame.className = 'fx-frame'; frame.setAttribute('aria-hidden', 'true');
+    frame.append(wrap);
+    hero.insertBefore(frame, before || null);
+    const bg = hero.querySelector(':scope > .hero__bg');
+    const fit = () => {
+      if (!bg) return;
+      const h = hero.getBoundingClientRect(), b = bg.getBoundingClientRect();
+      Object.assign(frame.style, { top: `${b.top - h.top}px`, left: `${b.left - h.left}px`, width: `${b.width}px`, height: `${b.height}px` });
+    };
+    fit();
+    new ResizeObserver(fit).observe(hero);
+  }
+  return { hero, host, wrap, narrow: host.getBoundingClientRect().width < 640 };
+}
+
+/* a pointer over the hero, read once a frame: fn(x, y) in the layer's own pixels, or fn(null) on leave */
+function readPointer(hero, wrap, fn) {
+  if (!fine) return;
+  let raf = 0, ev = null;
+  hero.addEventListener('pointermove', e => {
+    ev = e;
+    if (!raf) raf = requestAnimationFrame(() => {
+      raf = 0;
+      const r = wrap.getBoundingClientRect();
+      fn(ev.clientX - r.left, ev.clientY - r.top, r);
+    });
+  });
+  hero.addEventListener('pointerleave', () => fn(null));
+}
+
+/* three states: is-wait (before), is-live (playing), is-done (resting, hover owns it) */
+function play(wrap, animate, ms) {
+  if (!animate) { wrap.classList.add('is-done'); return; }
+  wrap.classList.add('is-wait');
+  setTimeout(() => {
+    wrap.classList.replace('is-wait', 'is-live');
+    setTimeout(() => wrap.classList.replace('is-live', 'is-done'), ms);
+  }, 450);
+}
+
+/* ---------------------------------------------------------------- candlesticks (Team) */
+function candles(animate) {
+  const L = heroLayer('fx-candles');
+  if (!L) return;
+  const { hero, wrap, narrow } = L;
+  const rand = rng(hash(location.pathname + 'candles'));
+  const N = narrow ? 18 : 34, SW = 10, H = 100;
+  const cs = [];
+  let v = 0.3;
+  for (let i = 0; i < N; i++) {
+    const o = v;
+    const c = clamp(o + (rand() - 0.46) * 0.26, 0.04, 0.96);                  // real moves each session, drifting up
+    cs.push({ o, c, hi: Math.min(0.99, Math.max(o, c) + rand() * 0.07), lo: Math.max(0.01, Math.min(o, c) - rand() * 0.07) });
+    v = c;
+  }
+  // the session fills the chart's height
+  const lo = Math.min(...cs.map(k => k.lo)), hi = Math.max(...cs.map(k => k.hi));
+  for (const k of cs) for (const f of ['o', 'c', 'hi', 'lo']) k[f] = 0.04 + ((k[f] - lo) / (hi - lo)) * 0.92;
+  const y = val => (1 - val) * H;
+  wrap.innerHTML = `<svg viewBox="0 0 ${N * SW} ${H}" preserveAspectRatio="none">${cs.map((k, i) => {
+    const top = y(Math.max(k.o, k.c)), h = Math.max(0.9, Math.abs(k.c - k.o) * H), cx = i * SW + SW / 2;
+    return `<g class="fx-candle ${k.c >= k.o ? 'is-up' : 'is-down'}" style="--i:${i}">` +
+      `<line x1="${cx}" x2="${cx}" y1="${y(k.hi).toFixed(2)}" y2="${y(k.lo).toFixed(2)}" vector-effect="non-scaling-stroke"/>` +
+      `<rect x="${(i * SW + SW * 0.2).toFixed(2)}" width="${SW * 0.6}" y="${top.toFixed(2)}" height="${h.toFixed(2)}"/></g>`;
+  }).join('')}</svg>`;
+  play(wrap, animate, N * 55 + 900);
+
+  const gs = [...wrap.querySelectorAll('.fx-candle')];
+  let focus = null;
+  readPointer(hero, wrap, (x, _y, r) => {
+    const i = x == null ? -1 : Math.floor((x / r.width) * N);
+    const g = gs[i] || null;
+    if (g === focus) return;
+    focus?.classList.remove('is-focus');
+    focus = g; g?.classList.add('is-focus');
+    wrap.classList.toggle('is-reading', !!g && wrap.classList.contains('is-done'));
+  });
+}
+
+/* ---------------------------------------------------------------- portfolio ring (About) */
+function donut(animate) {
+  const L = heroLayer('fx-donut');
+  if (!L) return;
+  const { hero, wrap } = L;
+  const rand = rng(hash(location.pathname + 'donut'));
+  const raw = [0, 0, 0, 0, 0].map(() => 0.45 + rand());
+  const sum = raw.reduce((a, b) => a + b, 0), GAP = 1.8;
+  let at = 0;
+  const segs = raw.map(v => { const len = (v / sum) * 100; const s = { start: at, len }; at += len; return s; });
+  wrap.innerHTML = `<svg viewBox="0 0 100 100">
+    <circle class="fx-donut__track" cx="50" cy="50" r="38"/>
+    <g transform="rotate(-90 50 50)">${segs.map((s, i) =>
+      `<circle class="fx-donut__seg" style="--d:${i * 170}ms" cx="50" cy="50" r="38" pathLength="100" stroke-dashoffset="${(-s.start).toFixed(2)}"/>`).join('')}</g>
+    <circle class="fx-donut__core" cx="50" cy="50" r="25"/>
+    <circle class="fx-donut__dot" cx="50" cy="50" r="3.2"/>
+  </svg>`;
+  const els = [...wrap.querySelectorAll('.fx-donut__seg')];
+  const fill = () => els.forEach((el, i) => { const l = segs[i].len - GAP; el.style.strokeDasharray = `${l.toFixed(2)} ${(100 - l).toFixed(2)}`; });
+  els.forEach(el => { el.style.strokeDasharray = '0 100'; });
+  if (!animate) fill(); else setTimeout(() => requestAnimationFrame(fill), 700);
+  play(wrap, animate, 2200);
+
+  // the slice that points at the pointer stands out
+  let focus = null;
+  readPointer(hero, wrap, (x, y, r) => {
+    let el = null;
+    if (x != null) {
+      const a = Math.atan2(y - r.height / 2, x - r.width / 2) * 180 / Math.PI;
+      const f = (((a + 90) % 360) + 360) % 360 / 3.6;
+      const i = segs.findIndex(s => f >= s.start && f < s.start + s.len);
+      el = els[i] || null;
+    }
+    if (el === focus) return;
+    focus?.classList.remove('is-focus');
+    focus = el; el?.classList.add('is-focus');
+  });
+}
+
+/* ---------------------------------------------------------------- mentor network (Contributors) */
+function network(animate) {
+  const L = heroLayer('fx-network');
+  if (!L) return;
+  const { hero, wrap, narrow } = L;
+  const r0 = wrap.getBoundingClientRect();
+  const W = Math.max(320, Math.round(r0.width)), H = Math.max(240, Math.round(r0.height));
+  const rand = rng(hash(location.pathname + 'network'));
+  const N = narrow ? 9 : 15;
+  const [x0, y0, x1, y1] = narrow ? [0.07, 0.06, 0.93, 0.3] : [0.5, 0.06, 0.97, 0.4];    // above the people, clear of the words
+  const min = Math.min(W * (x1 - x0), H * (y1 - y0)) / (narrow ? 4.2 : 4.6);
+  const nodes = [];
+  for (let t = 0; nodes.length < N && t < 4000; t++) {
+    const p = { x: (x0 + rand() * (x1 - x0)) * W, y: (y0 + rand() * (y1 - y0)) * H };
+    if (nodes.every(q => Math.hypot(q.x - p.x, q.y - p.y) > min)) nodes.push(p);
+  }
+  const edges = [], seen = new Set();
+  nodes.forEach((p, i) => {
+    nodes.map((q, j) => [j, Math.hypot(q.x - p.x, q.y - p.y)]).filter(([j]) => j !== i)
+      .sort((a, b) => a[1] - b[1]).slice(0, 2).forEach(([j]) => {
+        const k = i < j ? `${i}-${j}` : `${j}-${i}`;
+        if (!seen.has(k)) { seen.add(k); edges.push([i, j]); }
+      });
+  });
+  const hubs = new Set([0, 3, 7].filter(i => i < nodes.length));
+  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+    ${edges.map(([i, j]) => `<line class="fx-net__edge" pathLength="1" style="--d:${Math.max(i, j) * 70 + 260}ms" x1="${nodes[i].x.toFixed(1)}" y1="${nodes[i].y.toFixed(1)}" x2="${nodes[j].x.toFixed(1)}" y2="${nodes[j].y.toFixed(1)}"/>`).join('')}
+    ${nodes.map((p, i) => `<circle class="fx-net__node${hubs.has(i) ? ' is-hub' : ''}" style="--d:${i * 70}ms" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${hubs.has(i) ? 6.5 : 4}"/>`).join('')}
+    <g class="fx-net__pulses"></g>
+  </svg>`;
+  const lineEls = [...wrap.querySelectorAll('.fx-net__edge')];
+  const nodeEls = [...wrap.querySelectorAll('.fx-net__node')];
+  const drawMs = N * 70 + 1300;
+  play(wrap, animate, drawMs);
+
+  // pulses run along the links for a few seconds once it has drawn, then it rests
+  if (animate) setTimeout(() => {
+    const g = wrap.querySelector('.fx-net__pulses'), ns = 'http://www.w3.org/2000/svg';
+    const live = [], end = performance.now() + 4200;
+    let next = 0;
+    const tick = now => {
+      if (now < end && now > next) {
+        next = now + 260;
+        const [i, j] = edges[Math.floor(Math.random() * edges.length)];
+        const [a, b] = Math.random() < 0.5 ? [nodes[i], nodes[j]] : [nodes[j], nodes[i]];
+        const c = document.createElementNS(ns, 'circle');
+        c.setAttribute('class', 'fx-net__pulse'); c.setAttribute('r', '3');
+        g.append(c); live.push({ c, a, b, t0: now });
+      }
+      for (let k = live.length - 1; k >= 0; k--) {
+        const p = live[k], t = (now - p.t0) / 900;
+        if (t >= 1) { p.c.remove(); live.splice(k, 1); continue; }
+        const e = inOutCubic(t);
+        p.c.setAttribute('cx', (p.a.x + (p.b.x - p.a.x) * e).toFixed(1));
+        p.c.setAttribute('cy', (p.a.y + (p.b.y - p.a.y) * e).toFixed(1));
+      }
+      if (now < end || live.length) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, drawMs);
+
+  // the node nearest the pointer lights its links
+  let focus = -1;
+  readPointer(hero, wrap, (x, y, r) => {
+    let best = -1;
+    if (x != null && wrap.classList.contains('is-done')) {
+      const sx = W / r.width, sy = H / r.height;
+      let d = 90;
+      nodes.forEach((p, i) => { const k = Math.hypot(p.x / sx - x, p.y / sy - y); if (k < d) { d = k; best = i; } });
+    }
+    if (best === focus) return;
+    focus = best;
+    nodeEls.forEach((n, i) => n.classList.toggle('is-focus', i === best));
+    lineEls.forEach((l, k) => l.classList.toggle('is-lit', edges[k].includes(best)));
+    wrap.classList.toggle('is-reading', best >= 0);
+  });
+}
+
+/* ---------------------------------------------------------------- trading volume (Contact) */
+function volume(animate) {
+  const L = heroLayer('fx-volume');
+  if (!L) return;
+  const { hero, wrap, narrow } = L;
+  const rand = rng(hash(location.pathname + 'volume'));
+  const N = narrow ? 26 : 48;
+  const bars = [];
+  for (let i = 0; i < N; i++) {
+    const wave = 0.55 + 0.45 * Math.sin(i / 4.3 + 1.2);
+    bars.push(clamp(0.18 + rand() * 0.42 * wave + (rand() < 0.12 ? 0.25 : 0), 0.12, 0.82));
+  }
+  wrap.innerHTML = bars.map((b, i) => `<i style="--b:${b.toFixed(3)};--i:${i}"></i>`).join('');
+  play(wrap, animate, N * 18 + 900);
+
+  // the bars near the pointer swell, like volume around a price
+  const els = [...wrap.children];
+  readPointer(hero, wrap, (x, _y, r) => {
+    if (!wrap.classList.contains('is-done')) return;
+    const at = x == null ? null : (x / r.width) * N;
+    els.forEach((el, i) => {
+      const s = at == null ? 1 : 1 + 0.85 * Math.exp(-((i + 0.5 - at) ** 2) / (2 * 3.2 ** 2));
+      el.style.setProperty('--s', s.toFixed(3));
+    });
+  });
+}
+
+/* ---------------------------------------------------------------- the market line (Home, Wildcat Tank) */
 function marketLine(animate) {
   const hero = document.querySelector('main > .hero');
   if (!hero) return;
@@ -68,9 +316,7 @@ function marketLine(animate) {
   const area = `${line}L${pts[N][0]} ${H}L0 ${H}Z`;
   const ns = 'http://www.w3.org/2000/svg';
 
-  const wrap = document.createElement('div');
-  wrap.className = 'fx-market';
-  wrap.setAttribute('aria-hidden', 'true');
+  const { wrap } = heroLayer('fx-market');
   wrap.innerHTML = `
     <div class="fx-market__plot">
       <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" xmlns="${ns}">
@@ -84,8 +330,6 @@ function marketLine(animate) {
     </div>
     <span class="fx-market__cross"></span>
     <span class="fx-market__dot"></span>`;
-  host.insertBefore(wrap, before || null);
-  if (!media) hero.classList.add('fx-market-host');
 
   const plot = wrap.querySelector('.fx-market__plot');
   const dot = wrap.querySelector('.fx-market__dot');
@@ -309,7 +553,7 @@ function heroPan() {
 /* ---------------------------------------------------------------- start (last, so every helper above is defined) */
 const safe = (name, fn) => { try { fn(); } catch (e) { console.warn(`flair.js: ${name}`, e); } };
 
-if (!off) safe('market', () => marketLine(live));
+if (!off) safe('hero', () => heroFx(live));
 if (live) {
   html.classList.add('fx');
   safe('ticker', tickers);
