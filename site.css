@@ -638,5 +638,15 @@ h1, h2, h3 { line-height: 1.06; }
 .nav__link { font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; }
 .btn { font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; }
 .rows__value, .units li::before, .step__n { font-family: var(--font-mono); letter-spacing: .08em; }
+/* v41: the hero photograph is drawn a little larger for its drift; it must never push the page wider than a phone */
+main > .hero { overflow-x: clip; }
+main > .hero.hero--photo { overflow: clip; }   /* and its photograph stops at the hero's foot, where the tank's water ends */
+/* the word reveal masks each headline word; Cormorant's descenders (p, g, the tail of Q) reach below the old mask */
+html .ix-w { padding-bottom: .26em; margin-bottom: -.26em; }
+/* on a tablet or phone the photo hero is a band above the words: its zoom and drift would spill past the band,
+   under the water line and over the page, so there it holds still inside its box */
+@media (max-width: 1023px) {
+  html body > main > .hero.hero--photo > .hero__bg.hero__bg { scale: 1; transform: none; animation: none; }
+}
 /* the footer links and the quote's credit read as labels: mono capitals, as in the design system */
 .footer__nav a, .statement-by .person__name { font: 400 12px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }

@@ -308,8 +308,10 @@ function shark(animate) {
     <div class="fx-shark__water">
       <svg class="fx-shark__back" viewBox="0 0 1000 200" preserveAspectRatio="none"><g class="fx-shark__wave"><path d="${wave(10, 250, 0)}"/></g></svg>
       <div class="fx-shark__fin"><svg viewBox="0 0 100 100"><path d="M4 100C30 62 34 30 22 0C52 22 82 58 100 100Z"/></svg></div>
-      <svg class="fx-shark__front" viewBox="0 0 1000 200" preserveAspectRatio="none"><g class="fx-shark__wave fx-shark__wave--front">
-        <path d="${wave(7, 200, 1.4)}"/><path class="fx-shark__crest" d="${crest(7, 200, 1.4)}" vector-effect="non-scaling-stroke"/></g></svg>
+      <svg class="fx-shark__front" viewBox="0 0 1000 200" preserveAspectRatio="none">
+        <defs><linearGradient id="fx-shark-deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset=".55"/><stop offset="1"/></linearGradient></defs>
+        <g class="fx-shark__wave fx-shark__wave--front">
+        <path class="fx-shark__body" d="${wave(7, 200, 1.4)}"/><path class="fx-shark__crest" d="${crest(7, 200, 1.4)}" vector-effect="non-scaling-stroke"/></g></svg>
     </div>
     <div class="fx-shark__fizz"></div>`;
   const water = wrap.querySelector('.fx-shark__water');

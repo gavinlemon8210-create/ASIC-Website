@@ -212,12 +212,17 @@ html.fx .fx-glint-once > .fx-glint::before { animation: fx-glint 1.1s var(--fx-o
 
 /* ---------------------------------------------------------------- the tank (Wildcat Tank): water, a fin, bubbles */
 .fx-shark { inset: 0; overflow: hidden; }
-.fx-shark__water { position: absolute; left: 0; right: 0; bottom: 0; height: 13%; }
-.hero--photo .fx-shark__water { height: 12%; }
+.fx-shark__water { position: absolute; left: 0; right: 0; bottom: 0; height: 15%; }
+.hero--photo .fx-shark__water { height: 14%; }
 .fx-shark__water > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
 .fx-shark__back path { fill: rgb(var(--fx-navy) / .22); }
-.fx-shark__front { top: 8%; }
-.fx-shark__front path { fill: rgb(var(--fx-navy) / .42); }
+/* the front wave sits a little lower than the back one and ends exactly at the foot of the photograph;
+   its water deepens to near-solid navy there, so the tank has a floor instead of a see-through strip cut off at the edge */
+.fx-shark__water > .fx-shark__front { top: 8%; height: 92%; }
+.fx-shark__front .fx-shark__body { fill: url(#fx-shark-deep); }
+#fx-shark-deep stop { stop-color: rgb(var(--fx-navy)); stop-opacity: .45; }
+#fx-shark-deep stop:nth-child(2) { stop-opacity: .72; }
+#fx-shark-deep stop:last-child { stop-opacity: .94; }
 .fx-shark__front .fx-shark__crest { fill: none; stroke: rgb(var(--fx-gold)); stroke-width: 2px; }
 .fx-shark__wave { transform-box: fill-box; }
 html.fx .fx-shark.is-live .fx-shark__wave { animation: fx-wave 3.6s cubic-bezier(.25,.6,.35,1) both; }
