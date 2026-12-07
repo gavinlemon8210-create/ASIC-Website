@@ -2,7 +2,7 @@
    AZSIC — site.css
    The page CSS on top of the taste-skill kit (assets/system.css,
    assets/motion/motion.css, assets/layout/layout.css).
-   Palette: AZSIC's own navy and gold (start.mjs brand), type: Red Hat.
+   Palette: AZSIC's own navy and gold (start.mjs brand), type: Cormorant Garamond, Geist and Geist Mono (the AZSIC design system).
    ============================================================= */
 
 :root {
@@ -10,26 +10,21 @@
   --p-accent: #A8841F; --p-accent-ink: #0C1A34; --p-action: #A8841F; --p-action-ink: #0C1A34;
   --p-inv-bg: #0C1A34; --p-inv-surface: #1D2A42; --p-inv-ink: #FFFFFF; --p-inv-muted: #A3A8B2;
   --p-inv-accent: #C39A29; --p-inv-accent-ink: #0C1A34; --p-inv-action: #C39A29; --p-inv-action-ink: #0C1A34;
-  --font-display: "Newsreader", Georgia, serif;
-  --font-text: "Red Hat Text", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  --font-text: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --display-weight: 400;
   --display-tracking: -0.025em;
   --display-tracking-xl: -0.035em;
   --gold: #C39A29;
 }
 
-/* The original AZSIC logo, unchanged: the name in DM Serif Display, a gold rule, the full name in DM Sans capitals. */
-@font-face { font-family: "DM Serif Display"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/DMSerifDisplay-Regular.ttf") format("truetype"); }
-@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 100 1000; font-display: swap; src: url("fonts/DMSans-VariableFont_opsz_wght.ttf") format("truetype"); }
-.logo { display: inline-flex; align-items: center; gap: 14px; color: #0C1A34; text-decoration: none; flex-shrink: 0; letter-spacing: 0; }
-.logo .logo-mark { transition: color var(--dur-2, 240ms) var(--ease-out, ease-out); }
-.logo:hover .logo-mark { color: #C39A29; }
-.logo-mark { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 26px; letter-spacing: -0.025em; line-height: 1; color: inherit; }
-.logo-rule { display: inline-block; width: 1px; height: 26px; background: #C39A29; flex-shrink: 0; }
-.logo-sub { display: flex; flex-direction: column; justify-content: center; gap: 2px; font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 0.26em; line-height: 1.45; text-transform: uppercase; color: #4A5468; }
-.logo-sub span { white-space: nowrap; }
-.logo--reversed { color: #fff; }
-.logo--reversed .logo-sub { color: rgba(255,255,255,0.6); }
+/* The AZSIC logo (design system, 2026): the Arizona mark with its rising A, the lowercase azsic wordmark
+   and the council's name, as outlined artwork. Navy on the white bar, white and gold on the navy footer. */
+.logo { display: inline-flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+.logo .logo__img, .nav__logo .logo__img { display: block; width: auto; height: 44px; }
+.site-foot .logo .logo__img { height: 48px; }
+@media (max-width: 639px) { .logo .logo__img, .nav__logo .logo__img { height: 40px; } }
 
 /* ---------------------------------------------------------------- peek list (the program)
    rows left, one photograph right that swaps to the row under the pointer (system.js) */
@@ -481,8 +476,7 @@
 }
 
 /* ================================================================ type pass (v30)
-   Headlines in Newsreader, an editorial serif with optical sizes: the DM Serif line of the logo,
-   and the financial press the club reads. Running text stays in Red Hat Text. */
+   Headline rules (v30); the families themselves are set at the top and in the brand type block (v40). */
 :root { --display-weight: 400; --display-tracking: -0.012em; --display-tracking-xl: -0.02em; }
 h1, h2, h3, .statement, .t-stat, .site-foot__line, .judge__pts, .score-head span, .step__n {
   font-optical-sizing: auto; font-variant-numeric: lining-nums tabular-nums; }
@@ -629,3 +623,20 @@ html.fx main > .hero--split[data-fx="volume"] .hero__media > img { transform: no
 /* the films carry no sound and no controls: they are pictures that move, and with reduced motion they
    stay on their poster frame */
 .split-photo > video, .hero__media > video { background: var(--p-inv-bg); }
+
+/* ================================================================ brand type (v40)
+   The AZSIC design system: Cormorant Garamond for titles, numerals and the quote (always 400, italic for the quote),
+   Geist for running text, Geist Mono in tracked capitals for eyebrows, nav links and buttons. Cormorant's small
+   x-height would read a size smaller than the serif it replaces, so the display lines are set to its eye size. */
+:root { --display-weight: 400; --display-tracking: -0.01em; --display-tracking-xl: -0.015em; }
+h1, h2, h3, .statement, .t-stat, .site-foot__line, .judge__pts, .score-head span, .steps.fill .step__n, .eyebrow-h {
+  font-size-adjust: ex-height 0.45; font-weight: 400; }
+h1, h2, h3 { line-height: 1.06; }
+.statement { font-weight: 400; letter-spacing: -0.005em; line-height: 1.1; }
+.eyebrow, .comp__label { font: 400 12px/1.4 var(--font-mono); letter-spacing: .18em; }
+.hero--split .hero__kicker { font-size: 12px; }
+.nav__link { font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; }
+.btn { font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; }
+.rows__value, .units li::before, .step__n { font-family: var(--font-mono); letter-spacing: .08em; }
+/* the footer links and the quote's credit read as labels: mono capitals, as in the design system */
+.footer__nav a, .statement-by .person__name { font: 400 12px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
